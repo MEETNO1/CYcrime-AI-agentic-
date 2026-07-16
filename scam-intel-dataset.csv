@@ -1,0 +1,21 @@
+id,type,detected_at,label,detail,confidence,severity,status
+1,photo,2026-07-14 09:12,Deepfake KYC selfie,Synthetic face-swap selfie submitted against a public-sector loan portal; liveness check failed on blink cadence.,94,critical,blocked
+2,photo,2026-07-14 11:40,Forged Aadhaar scan,Uploaded ID image shows font-kerning inconsistent with the UIDAI template; likely template-edited.,88,high,blocked
+3,photo,2026-07-13 22:05,Cloned employee badge photo,Badge photo reused across three separate account-recovery attempts within an hour.,81,high,under review
+4,photo,2026-07-12 15:22,Screenshot-of-screenshot bank slip,Payment confirmation image carries moire compression patterns typical of a re-photographed screen.,76,medium,under review
+5,message,2026-07-15 08:03,"Fake CBSE result SMS",Message urges students to click a link to "re-verify" board exam results ahead of the release date.,91,critical,blocked
+6,message,2026-07-15 07:44,"UPI refund scam text",Claims a failed UPI transaction refund requires confirming a PIN via a reply message.,89,critical,blocked
+7,message,2026-07-14 19:12,"Fake power-bill disconnection notice",Threatens same-day electricity disconnection unless a linked "portal" is used to pay immediately.,84,high,blocked
+8,message,2026-07-14 10:31,"Impersonated CERT-In advisory forward",Forwarded message falsely cites a CERT-In advisory to push a malicious update link.,79,high,under review
+9,message,2026-07-13 13:02,"Job-offer advance-fee text",Offers a government data-entry job requiring a refundable registration fee.,71,medium,under review
+10,url,2026-07-15 06:55,hxxps://cbse-resultz-verify[.]in,Typosquat of the CBSE results domain hosting a credential-harvesting form.,93,critical,blocked
+11,url,2026-07-14 21:18,hxxps://npci-upi-refund[.]co,Spoofed NPCI page requesting UPI PIN and OTP under a refund pretext.,90,critical,blocked
+12,url,2026-07-14 12:47,hxxps://aiims-appt-reschedule[.]net,Fake hospital appointment portal harvesting patient ID and mobile numbers.,85,high,blocked
+13,url,2026-07-13 09:30,hxxps://gov-subsidy-claim[.]info,Unregistered domain mimicking a state subsidy disbursement page.,77,medium,under review
+14,url,2026-07-12 17:05,hxxps://secure-cert-in-update[.]org,Drive-by download disguised as a CERT-In security patch.,82,high,under review
+15,call,2026-07-15 09:40,+91-98XXX-11029,Caller ID spoofed to match a bank's helpline; requested OTP for "account verification".,87,high,blocked
+16,call,2026-07-14 20:15,+91-70XXX-55810,Automated IVR impersonating a courier service demanding a customs fee via UPI.,80,medium,under review
+17,call,2026-07-14 08:22,+91-63XXX-90044,Caller posed as a CBSE official requesting a student's exam roll number and DOB.,86,high,blocked
+18,call,2026-07-13 16:50,+91-99XXX-22376,Repeated missed-call-and-callback pattern consistent with a premium-rate call scam.,68,medium,under review
+19,call,2026-07-12 11:05,+91-81XXX-40092,Voice cloned to impersonate a relative requesting emergency funds transfer.,92,critical,blocked
+20,photo,2026-07-11 14:18,Manipulated hospital discharge summary,Image shows inconsistent shadow direction around edited text fields.,73,medium,under review

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="stylesheet" href="_ds/nocturne-0d1e1af2-4a74-43ae-b5f3-88bbe6bd0d0e/styles.css">
+  <script src="_ds/nocturne-0d1e1af2-4a74-43ae-b5f3-88bbe6bd0d0e/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; }
+    .om-kicker { display:flex; align-items:center; gap:16px; }
+    .om-kicker span { font-size:24px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); font-family:var(--font-body); }
+    .om-tick { width:44px; height:1px; background:var(--color-accent); flex:none; }
+    .om-title { font-family:var(--font-heading); font-weight:500; font-size:64px; line-height:1.15; letter-spacing:-0.015em; margin:0; color:var(--color-text); }
+    .om-foot { position:absolute; right:120px; bottom:32px; font-size:22px; letter-spacing:0.04em; color:color-mix(in srgb, var(--color-text) 55%, transparent); font-family:var(--font-body); }
+    .om-bullet { display:flex; gap:24px; align-items:flex-start; }
+    .om-bullet .om-dash { width:26px; height:1px; background:var(--color-accent); margin-top:20px; flex:none; }
+    .om-bullet span { font-size:34px; line-height:1.45; color:var(--color-text); max-width:1220px; }
+  </style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="Cover" data-speaker-notes="Introduce the team and the one-line pitch." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker" style="position:absolute;top:80px;left:120px;"><div class="om-tick"></div><span>Cyber Resilience Challenge · Hackathon Submission</span></div>
+  <div style="display:flex;flex-direction:column;gap:36px;max-width:1500px;position:relative;">
+    <div style="position:absolute;left:-160px;top:-140px;width:820px;height:560px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-800) 60%, transparent), transparent);filter:blur(70px);z-index:-1;"></div>
+    <h1 style="font-family:var(--font-heading);font-weight:500;font-size:104px;line-height:1.15;letter-spacing:-0.02em;margin:0;color:var(--color-text);">AI-Driven CyCrime Safety</h1>
+    <p style="font-size:40px;line-height:1.4;max-width:34ch;margin:0;color:var(--color-neutral-300);font-family:var(--font-body);">A behavioural intelligence layer for critical national infrastructure — compressing detection to response from weeks to hours.</p>
+  </div>
+  <div style="position:absolute;left:120px;right:120px;bottom:90px;display:flex;gap:18px;align-items:baseline;font-size:24px;color:color-mix(in srgb, var(--color-text) 55%, transparent);font-family:var(--font-body);">
+    <span>Team CyCrime Safety</span><span>·</span><span>July 2026</span>
+  </div>
+</section>
+
+<section data-label="Contents" data-speaker-notes="Walk through the arc: problem, approach, architecture, impact, scalability, ask." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:64px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <h2 class="om-title">Contents</h2>
+  <div style="display:flex;flex-direction:column;max-width:1100px;">
+    <div style="display:flex;align-items:baseline;gap:48px;padding:28px 0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);font-size:40px;"><span style="font-size:24px;color:var(--color-accent);font-feature-settings:'tnum' 1;">01</span><span>The Problem</span></div>
+    <div style="display:flex;align-items:baseline;gap:48px;padding:28px 0;border-bottom:1px solid var(--color-divider);font-size:40px;"><span style="font-size:24px;color:var(--color-accent);font-feature-settings:'tnum' 1;">02</span><span>Our Approach</span></div>
+    <div style="display:flex;align-items:baseline;gap:48px;padding:28px 0;border-bottom:1px solid var(--color-divider);font-size:40px;"><span style="font-size:24px;color:var(--color-accent);font-feature-settings:'tnum' 1;">03</span><span>Architecture &amp; How It Works</span></div>
+    <div style="display:flex;align-items:baseline;gap:48px;padding:28px 0;border-bottom:1px solid var(--color-divider);font-size:40px;"><span style="font-size:24px;color:var(--color-accent);font-feature-settings:'tnum' 1;">04</span><span>Impact</span></div>
+    <div style="display:flex;align-items:baseline;gap:48px;padding:28px 0;border-bottom:1px solid var(--color-divider);font-size:40px;"><span style="font-size:24px;color:var(--color-accent);font-feature-settings:'tnum' 1;">05</span><span>Scalability &amp; Adoption</span></div>
+    <div style="display:flex;align-items:baseline;gap:48px;padding:28px 0;border-bottom:1px solid var(--color-divider);font-size:40px;"><span style="font-size:24px;color:var(--color-accent);font-feature-settings:'tnum' 1;">06</span><span>Team &amp; Ask</span></div>
+  </div>
+</section>
+
+<section data-label="Divider 01" data-speaker-notes="Set up the scale of the problem." style="width:1920px;height:1080px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(75% 105% at 22% 42%, color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%), var(--color-section);color:var(--color-text);font-family:var(--font-body);">
+  <div style="display:flex;flex-direction:column;gap:40px;">
+    <div style="font-family:var(--font-heading);font-weight:500;font-size:260px;line-height:0.9;letter-spacing:-0.02em;color:var(--color-section-ghost);">01</div>
+    <h2 style="font-family:var(--font-heading);font-weight:500;font-size:64px;line-height:1.15;letter-spacing:-0.015em;margin:0;position:relative;padding-left:64px;color:var(--color-text);"><span style="position:absolute;left:0;top:0.55em;width:44px;height:1px;background:var(--color-accent);"></span>The Problem</h2>
+  </div>
+</section>
+
+<section data-label="Infrastructure under siege" data-speaker-notes="Cite CERT-In volume and the end-of-life infrastructure stat." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:56px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>01 · The Problem</span></div>
+  <h2 class="om-title">Infrastructure under siege</h2>
+  <div style="display:flex;flex-direction:column;gap:44px;margin-top:8px;">
+    <div class="om-bullet"><div class="om-dash"></div><span>CERT-In handled over 1.59 million cybersecurity incidents in 2023 — and the volume has kept climbing through 2024–25.</span></div>
+    <div class="om-bullet"><div class="om-dash"></div><span>Over 70% of government entities run end-of-life IT infrastructure. Attackers aren't working hard to find entry points.</span></div>
+    <div class="om-bullet"><div class="om-dash"></div><span>AIIMS Delhi (2022), CBSE examination records (2024), and a coordinated CBSE attack ahead of 2026 board exams — breaches surfaced only after the damage was done.</span></div>
+  </div>
+  <div class="om-foot">01 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="A pattern, not an anomaly" data-speaker-notes="Timeline of the repeated attacks on public institutions." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:56px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>01 · The Problem</span></div>
+  <h2 class="om-title">A pattern, not an anomaly</h2>
+  <svg viewBox="0 0 1680 260" style="width:100%;height:auto;margin-top:40px;overflow:visible;">
+    <line x1="0" y1="96" x2="1680" y2="96" style="stroke:var(--color-divider);stroke-width:1;"/>
+    <circle cx="8" cy="96" r="8" style="fill:var(--color-accent-600);"/>
+    <circle cx="428" cy="96" r="8" style="fill:var(--color-accent-600);"/>
+    <circle cx="848" cy="96" r="8" style="fill:var(--color-accent-600);"/>
+    <circle cx="1268" cy="96" r="8" style="fill:var(--color-accent-300);"/>
+    <circle cx="1672" cy="96" r="8" style="fill:var(--color-accent-600);" fill-opacity="0.4"/>
+    <text x="0" y="60" style="font-family:var(--font-body);font-size:26px;letter-spacing:0.06em;fill:var(--color-accent);">2022</text>
+    <text x="420" y="60" style="font-family:var(--font-body);font-size:26px;letter-spacing:0.06em;fill:var(--color-accent);">2023</text>
+    <text x="840" y="60" style="font-family:var(--font-body);font-size:26px;letter-spacing:0.06em;fill:var(--color-accent);">2024</text>
+    <text x="1260" y="60" style="font-family:var(--font-body);font-size:26px;letter-spacing:0.06em;fill:var(--color-accent-300);">2026</text>
+    <text x="1610" y="60" style="font-family:var(--font-body);font-size:26px;letter-spacing:0.06em;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">Next?</text>
+    <text x="0" y="156" style="font-family:var(--font-heading);font-weight:500;font-size:30px;fill:var(--color-text);">AIIMS Delhi</text>
+    <text x="420" y="156" style="font-family:var(--font-heading);font-weight:500;font-size:30px;fill:var(--color-text);">1.59M incidents</text>
+    <text x="840" y="156" style="font-family:var(--font-heading);font-weight:500;font-size:30px;fill:var(--color-text);">CBSE breach</text>
+    <text x="1260" y="156" style="font-family:var(--font-heading);font-weight:500;font-size:30px;fill:var(--color-accent-300);">CBSE, coordinated</text>
+    <text x="0" y="216" style="font-family:var(--font-body);font-size:24px;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">Ransomware, 2 weeks down</text>
+    <text x="420" y="216" style="font-family:var(--font-body);font-size:24px;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">handled by CERT-In</text>
+    <text x="840" y="216" style="font-family:var(--font-body);font-size:24px;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">exam records exposed</text>
+    <text x="1260" y="216" style="font-family:var(--font-body);font-size:24px;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">exam-season shutdown</text>
+  </svg>
+  <p style="font-size:26px;line-height:1.5;max-width:78ch;margin:24px 0 0;color:var(--color-neutral-300);">Each attack was discovered after the fact — not because signatures were missing, but because the systems weren't watching for behaviour.</p>
+  <div class="om-foot">02 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="The detection gap" data-speaker-notes="Land the core insight: signature-based detection is structurally too slow for APTs." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 120px;gap:36px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker" style="position:absolute;top:80px;left:120px;"><div class="om-tick"></div><span>01 · The Problem</span></div>
+  <p style="font-family:var(--font-heading);font-weight:500;font-size:300px;line-height:1;letter-spacing:-0.03em;margin:0;color:var(--color-text);">Weeks</p>
+  <p style="font-size:28px;line-height:1.5;max-width:44ch;margin:0;text-align:center;color:var(--color-neutral-300);">Average time public-sector teams take to discover a breach — because advanced persistent threats move low-and-slow specifically to stay under that window, and by the time a signature exists, the attack has already succeeded somewhere.</p>
+  <div class="om-foot">03 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="Divider 02" data-speaker-notes="Introduce the approach: behavioural intelligence over signatures." style="width:1920px;height:1080px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(75% 105% at 22% 42%, color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%), var(--color-section);color:var(--color-text);font-family:var(--font-body);">
+  <div style="display:flex;flex-direction:column;gap:40px;">
+    <div style="font-family:var(--font-heading);font-weight:500;font-size:260px;line-height:0.9;letter-spacing:-0.02em;color:var(--color-section-ghost);">02</div>
+    <h2 style="font-family:var(--font-heading);font-weight:500;font-size:64px;line-height:1.15;letter-spacing:-0.015em;margin:0;position:relative;padding-left:64px;color:var(--color-text);"><span style="position:absolute;left:0;top:0.55em;width:44px;height:1px;background:var(--color-accent);"></span>Our Approach</h2>
+  </div>
+</section>
+
+<section data-label="Behavioural intelligence, not signatures" data-speaker-notes="Four capabilities that make up the platform's core loop." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:56px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>02 · Our Approach</span></div>
+  <h2 class="om-title">Behavioural intelligence, not signatures</h2>
+  <div style="display:flex;flex-direction:column;gap:44px;margin-top:8px;">
+    <div class="om-bullet"><div class="om-dash"></div><span>Detect anomalies from how systems normally behave — not from whether they match a known malware signature.</span></div>
+    <div class="om-bullet"><div class="om-dash"></div><span>Correlate weak signals across heterogeneous IT and OT environments, where a single anomaly means nothing.</span></div>
+    <div class="om-bullet"><div class="om-dash"></div><span>Map attack progression against MITRE ATT&amp;CK as it happens — attribute, don't just alert.</span></div>
+    <div class="om-bullet"><div class="om-dash"></div><span>Orchestrate containment automatically, with human escalation gates above defined blast-radius thresholds.</span></div>
+  </div>
+  <div class="om-foot">04 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="Four agents, one resilience layer" data-speaker-notes="The four core modules, mapped 1:1 to the challenge's suggested build areas." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:0;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>03 · Architecture</span></div>
+  <h2 class="om-title" style="margin-top:32px;">Four agents, one resilience layer</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px 96px;margin-top:56px;">
+    <div style="border-top:1px solid var(--color-neutral-700);border-right:1px solid var(--color-neutral-700);padding:0 48px 40px 0;">
+      <h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:24px 0 16px;color:var(--color-text);">Behavioural Anomaly Engine</h3>
+      <p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">Multi-agent baselines for users, devices and network segments; continuous deviation scoring across logs, flows and endpoint telemetry.</p>
+    </div>
+    <div style="border-top:1px solid var(--color-neutral-700);padding:0 0 40px 48px;">
+      <h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:24px 0 16px;color:var(--color-text);">APT Attribution &amp; Prediction</h3>
+      <p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">RAG over MITRE ATT&amp;CK and CERT-In advisories maps observed TTPs to known campaigns and predicts the next-stage move.</p>
+    </div>
+    <div style="border-right:1px solid var(--color-neutral-700);padding:40px 48px 0 0;">
+      <h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 16px;color:var(--color-text);">Vulnerability Prioritisation</h3>
+      <p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">Live CVE feeds contextualised against network topology and observed threat-actor profiles into one risk-ranked remediation queue.</p>
+    </div>
+    <div style="padding:40px 0 0 48px;">
+      <h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 16px;color:var(--color-text);">Incident Response Orchestrator</h3>
+      <p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">SOAR playbooks — isolate endpoint, revoke credential, block IP, snapshot VM — executed within seconds of high-confidence detection.</p>
+    </div>
+  </div>
+  <div class="om-foot">05 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="From signal to response" data-speaker-notes="Walk the pipeline stage by stage as the demo narrative." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:48px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>03 · How It Works</span></div>
+  <h2 class="om-title">From signal to response</h2>
+  <table style="width:100%;border-collapse:collapse;margin-top:24px;font-size:30px;">
+    <thead>
+      <tr>
+        <th style="text-align:left;font-size:24px;font-weight:500;color:color-mix(in srgb, var(--color-text) 55%, transparent);border-bottom:1px solid var(--color-divider);padding:0 28px 20px 0;">Stage</th>
+        <th style="text-align:left;font-size:24px;font-weight:500;color:color-mix(in srgb, var(--color-text) 55%, transparent);border-bottom:1px solid var(--color-divider);padding:0 28px 20px;">What happens</th>
+        <th style="text-align:left;font-size:24px;font-weight:500;color:color-mix(in srgb, var(--color-text) 55%, transparent);border-bottom:1px solid var(--color-divider);padding:0 0 20px 28px;">Latency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:26px 28px 26px 0;border-bottom:1px solid var(--color-divider);color:var(--color-text);">Baseline &amp; detect</td><td style="padding:26px 28px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-300);">UEBA scores deviations across log, network and endpoint telemetry</td><td style="padding:26px 0 26px 28px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-300);">continuous</td></tr>
+      <tr><td style="padding:26px 28px 26px 0;border-bottom:1px solid var(--color-divider);color:var(--color-text);">Correlate</td><td style="padding:26px 28px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-300);">Multi-agent system fuses weak signals across IT and OT environments</td><td style="padding:26px 0 26px 28px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-300);">seconds</td></tr>
+      <tr><td style="padding:26px 28px 26px 0;border-bottom:1px solid var(--color-divider);color:var(--color-text);">Attribute</td><td style="padding:26px 28px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-300);">RAG over MITRE ATT&amp;CK + CERT-In advisories maps the pattern to known TTPs</td><td style="padding:26px 0 26px 28px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-300);">seconds</td></tr>
+      <tr><td style="padding:26px 28px 26px 0;border-bottom:1px solid var(--color-divider);color:var(--color-accent-300);">Contain</td><td style="padding:26px 28px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-300);">SOAR executes the approved playbook; escalates to a human above the blast-radius threshold</td><td style="padding:26px 0 26px 28px;border-bottom:1px solid var(--color-divider);color:var(--color-accent-300);">&lt; 60s</td></tr>
+      <tr><td style="padding:26px 28px 0 0;color:var(--color-text);">Audit</td><td style="padding:26px 28px 0;color:var(--color-neutral-300);">Every automated action is logged — full auditability of every decision made</td><td style="padding:26px 0 0 28px;color:var(--color-neutral-300);">continuous</td></tr>
+    </tbody>
+  </table>
+  <div class="om-foot">06 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="Built on" data-speaker-notes="Ground the architecture in the suggested technologies." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:56px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>03 · Architecture</span></div>
+  <h2 class="om-title">Built on</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px 96px;margin-top:40px;">
+    <div><h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 20px;color:var(--color-text);">Agentic AI</h3><p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">Multi-agent orchestration and unsupervised anomaly detection (UEBA) across users, devices and segments.</p></div>
+    <div><h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 20px;color:var(--color-text);">Knowledge &amp; Graph AI</h3><p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">RAG over CERT-In advisories and CVE databases; knowledge graphs for MITRE ATT&amp;CK, graph AI for lateral-movement detection.</p></div>
+    <div><h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 20px;color:var(--color-text);">Response &amp; Simulation</h3><p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">SOAR integration and automated playbooks, plus a digital-twin environment for safe attack-path testing.</p></div>
+  </div>
+  <div class="om-foot">07 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="Divider 03" data-speaker-notes="Move into what this changes for a SOC." style="width:1920px;height:1080px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(75% 105% at 22% 42%, color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%), var(--color-section);color:var(--color-text);font-family:var(--font-body);">
+  <div style="display:flex;flex-direction:column;gap:40px;">
+    <div style="font-family:var(--font-heading);font-weight:500;font-size:260px;line-height:0.9;letter-spacing:-0.02em;color:var(--color-section-ghost);">04</div>
+    <h2 style="font-family:var(--font-heading);font-weight:500;font-size:64px;line-height:1.15;letter-spacing:-0.015em;margin:0;position:relative;padding-left:64px;color:var(--color-text);"><span style="position:absolute;left:0;top:0.55em;width:44px;height:1px;background:var(--color-accent);"></span>Impact</h2>
+  </div>
+</section>
+
+<section data-label="Weeks to hours" data-speaker-notes="State the target outcome plainly, framed as a target not a measured result." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 120px;gap:36px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker" style="position:absolute;top:80px;left:120px;"><div class="om-tick"></div><span>04 · Impact</span></div>
+  <p style="font-family:var(--font-heading);font-weight:500;font-size:180px;line-height:1;letter-spacing:-0.03em;margin:0;color:var(--color-text);">Weeks <span style="color:var(--color-accent-300);">→</span> Hours</p>
+  <p style="font-size:28px;line-height:1.5;max-width:52ch;margin:0;text-align:center;color:var(--color-neutral-300);">Target compression of mean time to detect and respond (MTTD / MTTR), benchmarked against a baseline SOC — the core metric the challenge asks us to move.</p>
+  <div class="om-foot">08 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="MTTD / MTTR, target vs baseline" data-speaker-notes="Illustrative targets — call out clearly these are goals we're building to measure, not yet-measured results." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:16px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>04 · Impact</span></div>
+  <h2 class="om-title">MTTD / MTTR, target vs. baseline</h2>
+  <svg viewBox="0 0 1680 460" style="width:100%;height:auto;margin-top:32px;overflow:visible;">
+    <line x1="0" y1="400" x2="1680" y2="400" style="stroke:var(--color-divider);stroke-width:1;"/>
+    <rect x="80" y="40" width="160" height="360" rx="8" style="fill:var(--color-accent-800);"/>
+    <text x="160" y="28" text-anchor="middle" style="font-family:var(--font-body);font-size:26px;fill:var(--color-neutral-300);font-feature-settings:'tnum' 1;">Weeks</text>
+    <text x="160" y="440" text-anchor="middle" style="font-family:var(--font-body);font-size:24px;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">Baseline MTTD</text>
+    <rect x="420" y="352" width="160" height="48" rx="8" style="fill:var(--color-accent-300);"/>
+    <text x="500" y="340" text-anchor="middle" style="font-family:var(--font-body);font-size:26px;fill:var(--color-accent-300);font-feature-settings:'tnum' 1;">Hours</text>
+    <text x="500" y="440" text-anchor="middle" style="font-family:var(--font-body);font-size:24px;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">Target MTTD</text>
+    <rect x="880" y="80" width="160" height="320" rx="8" style="fill:var(--color-accent-800);"/>
+    <text x="960" y="68" text-anchor="middle" style="font-family:var(--font-body);font-size:26px;fill:var(--color-neutral-300);font-feature-settings:'tnum' 1;">Days</text>
+    <text x="960" y="440" text-anchor="middle" style="font-family:var(--font-body);font-size:24px;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">Baseline MTTR</text>
+    <rect x="1220" y="368" width="160" height="32" rx="8" style="fill:var(--color-accent-300);"/>
+    <text x="1300" y="356" text-anchor="middle" style="font-family:var(--font-body);font-size:26px;fill:var(--color-accent-300);font-feature-settings:'tnum' 1;">Minutes</text>
+    <text x="1300" y="440" text-anchor="middle" style="font-family:var(--font-body);font-size:24px;fill:color-mix(in srgb, var(--color-text) 55%, transparent);">Target MTTR</text>
+  </svg>
+  <p style="font-size:26px;line-height:1.5;max-width:82ch;margin:16px 0 0;color:var(--color-neutral-300);">Illustrative targets, not yet-measured results — validated during the prototype phase against benchmark datasets and full action auditability, per the challenge's own evaluation focus.</p>
+  <div class="om-foot">09 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="Divider 04" data-speaker-notes="Talk about where this deploys and how it earns trust for a pilot." style="width:1920px;height:1080px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(75% 105% at 22% 42%, color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%), var(--color-section);color:var(--color-text);font-family:var(--font-body);">
+  <div style="display:flex;flex-direction:column;gap:40px;">
+    <div style="font-family:var(--font-heading);font-weight:500;font-size:260px;line-height:0.9;letter-spacing:-0.02em;color:var(--color-section-ghost);">05</div>
+    <h2 style="font-family:var(--font-heading);font-weight:500;font-size:64px;line-height:1.15;letter-spacing:-0.015em;margin:0;position:relative;padding-left:64px;color:var(--color-text);"><span style="position:absolute;left:0;top:0.55em;width:44px;height:1px;background:var(--color-accent);"></span>Scalability &amp; Adoption</h2>
+  </div>
+</section>
+
+<section data-label="Deploys where it's needed" data-speaker-notes="Two adoption paths: SOC integration and heterogeneous infra operators." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:56px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>05 · Scalability &amp; Adoption</span></div>
+  <h2 class="om-title">Deploys where it's needed</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px 96px;margin-top:40px;">
+    <div><h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 20px;color:var(--color-text);">Government SOCs</h3><p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">Plugs into existing SIEM and log pipelines — no rip-and-replace. The graph model scales horizontally across departments and states as the asset inventory grows.</p></div>
+    <div><h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 20px;color:var(--color-text);">Critical infrastructure operators</h3><p style="font-size:28px;line-height:1.5;margin:0;color:var(--color-neutral-300);">Power grids, hospitals and examination boards — the same behavioural baseline engine handles both IT and OT telemetry without a separate system per environment.</p></div>
+  </div>
+  <div style="margin-top:16px;padding-top:32px;border-top:1px solid var(--color-divider);">
+    <h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 20px;color:var(--color-text);">Path to adoption</h3>
+    <p style="font-size:28px;line-height:1.5;margin:0;max-width:1400px;color:var(--color-neutral-300);">CERT-In empanelment and state SOC pilot deployments first, moving to a managed-security subscription — priced per protected asset — for PSUs and autonomous bodies like CBSE and AIIMS.</p>
+  </div>
+  <div class="om-foot">10 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="Divider 05" data-speaker-notes="Close on team and what we're asking judges for." style="width:1920px;height:1080px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(75% 105% at 22% 42%, color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%), var(--color-section);color:var(--color-text);font-family:var(--font-body);">
+  <div style="display:flex;flex-direction:column;gap:40px;">
+    <div style="font-family:var(--font-heading);font-weight:500;font-size:260px;line-height:0.9;letter-spacing:-0.02em;color:var(--color-section-ghost);">06</div>
+    <h2 style="font-family:var(--font-heading);font-weight:500;font-size:64px;line-height:1.15;letter-spacing:-0.015em;margin:0;position:relative;padding-left:64px;color:var(--color-text);"><span style="position:absolute;left:0;top:0.55em;width:44px;height:1px;background:var(--color-accent);"></span>Team &amp; Ask</h2>
+  </div>
+</section>
+
+<section data-label="The team" data-speaker-notes="Edit in real names, roles and one line of relevant background each." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:100px 120px 90px;gap:56px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker"><div class="om-tick"></div><span>06 · Team &amp; Ask</span></div>
+  <h2 class="om-title">The team</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px 96px;margin-top:40px;">
+    <div><h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 12px;color:var(--color-text);">Your Name</h3><p style="font-size:26px;line-height:1.5;margin:0;color:var(--color-neutral-300);">Role — background relevant to detection / ML</p></div>
+    <div><h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 12px;color:var(--color-text);">Your Name</h3><p style="font-size:26px;line-height:1.5;margin:0;color:var(--color-neutral-300);">Role — background relevant to security engineering</p></div>
+    <div><h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 12px;color:var(--color-text);">Your Name</h3><p style="font-size:26px;line-height:1.5;margin:0;color:var(--color-neutral-300);">Role — background relevant to product / systems</p></div>
+  </div>
+  <div style="margin-top:16px;padding-top:32px;border-top:1px solid var(--color-divider);">
+    <h3 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 20px;color:var(--color-text);">What we're asking for</h3>
+    <div style="display:flex;flex-direction:column;gap:28px;">
+      <div class="om-bullet"><div class="om-dash"></div><span>Advance to the next round to build the working prototype, architecture diagram and demo video.</span></div>
+      <div class="om-bullet"><div class="om-dash"></div><span>A pilot conversation with a CERT-In empanelled SOC or state education board to test against live telemetry.</span></div>
+    </div>
+  </div>
+  <div class="om-foot">11 · AI-Driven CyCrime Safety</div>
+</section>
+
+<section data-label="Close" data-speaker-notes="Thank the judges." style="width:1920px;height:1080px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+  <div class="om-kicker" style="position:absolute;top:80px;left:120px;"><div class="om-tick"></div><span>Cyber Resilience Challenge</span></div>
+  <div style="display:flex;flex-direction:column;gap:36px;max-width:1400px;">
+    <h2 style="font-family:var(--font-heading);font-weight:500;font-size:104px;line-height:1.15;letter-spacing:-0.02em;margin:0;color:var(--color-text);">Thank you</h2>
+    <p style="font-size:40px;line-height:1.4;max-width:36ch;margin:0;color:var(--color-neutral-300);">From weeks to hours — behavioural intelligence for the infrastructure the country runs on.</p>
+  </div>
+  <div style="position:absolute;left:120px;right:120px;bottom:90px;display:flex;gap:18px;align-items:baseline;font-size:24px;color:color-mix(in srgb, var(--color-text) 55%, transparent);">
+    <span>team@cycrimesafety.in</span>
+  </div>
+</section>
+
+</x-import>
+
+</x-dc>
+</body>
+</html>

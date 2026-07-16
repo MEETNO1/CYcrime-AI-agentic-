@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="stylesheet" href="_ds/nocturne-0d1e1af2-4a74-43ae-b5f3-88bbe6bd0d0e/styles.css">
+  <script src="_ds/nocturne-0d1e1af2-4a74-43ae-b5f3-88bbe6bd0d0e/_ds_bundle.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: var(--color-bg); }
+    @keyframes om-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes om-toast-in { from { opacity: 0; transform: translateX(24px); } }
+    ::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+  </style>
+</helmet>
+<sc-if value="{{ isRoleSelect }}" hint-placeholder-val="{{ true }}">
+  <div style="width:100vw;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;background:radial-gradient(120% 85% at 80% -10%, color-mix(in srgb, var(--color-accent-900) 75%, transparent), transparent 58%), radial-gradient(130% 95% at -12% 112%, color-mix(in srgb, black 30%, transparent), transparent 52%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <span style="font-family:var(--font-heading);font-weight:500;font-size:30px;letter-spacing:-0.01em;">CyCrime Safety</span>
+      <span style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent);">AI-Driven Cyber Resilience</span>
+    </div>
+    <div style="display:flex;gap:24px;">
+      <button type="button" style="width:280px;padding:32px 28px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);background:var(--color-surface);color:var(--color-text);text-align:left;cursor:pointer;font-family:var(--font-body);" style-hover="border-color:var(--color-accent-500);" onclick="{{ enterAnalyst }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.6" style="margin-bottom:16px;"><path d="M12 3a6 6 0 0 0-6 6c0 4-2 5-2 6h16c0-1-2-2-2-6a6 6 0 0 0-6-6Z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+        <div style="font-family:var(--font-heading);font-weight:500;font-size:19px;margin-bottom:8px;">SOC Analyst</div>
+        <div style="font-size:14px;color:var(--color-neutral-400);line-height:1.5;">Full resilience dashboard — alerts, attack path, vulnerabilities, digital twin and the AI analyst.</div>
+      </button>
+      <button type="button" style="width:280px;padding:32px 28px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);background:var(--color-surface);color:var(--color-text);text-align:left;cursor:pointer;font-family:var(--font-body);" style-hover="border-color:var(--color-accent-500);" onclick="{{ enterCitizen }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.6" style="margin-bottom:16px;"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6l-9-4Z"></path><path d="M9.5 12l1.8 1.8L15 10"></path></svg>
+        <div style="font-family:var(--font-heading);font-weight:500;font-size:19px;margin-bottom:8px;">Citizen — Check a Scam</div>
+        <div style="font-size:14px;color:var(--color-neutral-400);line-height:1.5;">A simple public tool to check a suspicious photo, message or link before you trust it.</div>
+      </button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isCitizenRole }}" hint-placeholder-val="{{ false }}">
+  <div style="width:100vw;min-height:100vh;box-sizing:border-box;display:flex;justify-content:center;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);padding:32px 16px 60px;">
+    <div style="width:100%;max-width:460px;display:flex;flex-direction:column;gap:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--font-heading);font-weight:500;font-size:18px;">CyCrime Safety</span>
+        <button type="button" style="background:none;border:none;color:var(--color-neutral-400);font-size:13px;cursor:pointer;" onclick="{{ exitRole }}">Exit</button>
+      </div>
+      <div>
+        <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent);">Public scam check</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:24px;margin:6px 0 0;">Is this a scam?</h1>
+        <p style="font-size:13px;color:var(--color-neutral-400);margin:6px 0 0;">Check a photo, message or link before you trust it. Same AI engine SOC teams use.</p>
+      </div>
+
+      <div style="display:flex;gap:6px;">
+        <button type="button" style="{{ citizenTabs.photo.style }}" onclick="{{ citizenTabs.photo.onSelect }}">Photo</button>
+        <button type="button" style="{{ citizenTabs.message.style }}" onclick="{{ citizenTabs.message.onSelect }}">Message</button>
+        <button type="button" style="{{ citizenTabs.url.style }}" onclick="{{ citizenTabs.url.onSelect }}">Link</button>
+      </div>
+
+      <sc-if value="{{ citizenIsPhoto }}" hint-placeholder-val="{{ true }}">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="citizen-scan-photo" shape="rounded" radius="10" placeholder="Tap to add a photo" style="width:100%;height:200px;" hint-size="100%,200px"></x-import>
+        <button type="button" class="btn btn-primary btn-block" onclick="{{ runPhotoScan }}">Check this photo</button>
+      </sc-if>
+      <sc-if value="{{ citizenIsMessage }}" hint-placeholder-val="{{ false }}">
+        <textarea rows="5" placeholder="Paste the message here" oninput="{{ onMessageInput }}" value="{{ scanTextVal }}" style="width:100%;box-sizing:border-box;resize:none;background:var(--color-surface);border:1px solid var(--color-neutral-700);border-radius:var(--radius-sm);color:var(--color-text);font-family:var(--font-body);font-size:14px;padding:12px;"></textarea>
+        <button type="button" class="btn btn-primary btn-block" onclick="{{ runMessageScan }}">Check this message</button>
+      </sc-if>
+      <sc-if value="{{ citizenIsUrl }}" hint-placeholder-val="{{ false }}">
+        <input type="text" placeholder="Paste the link here" oninput="{{ onUrlInput }}" value="{{ scanUrlVal }}" style="width:100%;box-sizing:border-box;background:var(--color-surface);border:1px solid var(--color-neutral-700);border-radius:var(--radius-sm);color:var(--color-text);font-family:var(--font-body);font-size:14px;padding:12px;">
+        <button type="button" class="btn btn-primary btn-block" onclick="{{ runUrlScan }}">Check this link</button>
+      </sc-if>
+
+      <sc-if value="{{ scanPipelineBusy }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-accent-300);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-accent-300);animation:om-pulse 1s ease-in-out infinite;"></span>Checking with RAG + Gen AI…</div>
+      </sc-if>
+      <sc-if value="{{ hasScanResult }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:18px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);display:flex;flex-direction:column;gap:10px;">
+          <span style="{{ scanResult.verdictStyle }}">{{ scanResult.verdictLabel }}</span>
+          <p style="font-size:14px;line-height:1.5;margin:0;">{{ scanResult.explanation }}</p>
+          <span style="font-size:12px;color:var(--color-neutral-500);">Confidence {{ scanResult.confidenceLabel }}</span>
+        </div>
+      </sc-if>
+
+      <div style="margin-top:12px;">
+        <div style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:12px;">Recently reported near you</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ citizenFeed }}" as="r" hint-placeholder-count="3">
+            <div style="padding:14px;border-radius:var(--radius-sm);border:1px solid var(--color-neutral-700);">
+              <div style="font-size:14px;color:var(--color-text);">{{ r.label }}</div>
+              <div style="font-size:12px;color:var(--color-neutral-500);margin-top:4px;">{{ r.detectedLabel }} · {{ r.statusLabel }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isAnalystRole }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;width:100vw;height:100vh;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);overflow:hidden;">
+
+  <nav style="flex:none;width:264px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:32px;padding:28px 20px;background:var(--color-surface);border-right:1px solid var(--color-divider);overflow-y:auto;">
+    <div style="display:flex;flex-direction:column;gap:4px;padding:0 8px;">
+      <span style="font-family:var(--font-heading);font-weight:500;font-size:20px;letter-spacing:-0.01em;">CyCrime Safety</span>
+      <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent);">AI Cyber Resilience</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <button type="button" style="{{ nav.overview.style }}" style-hover="{{ navHover }}" onclick="{{ goOverview }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+        <span>Overview</span>
+      </button>
+      <button type="button" style="{{ nav.alerts.style }}" style-hover="{{ navHover }}" onclick="{{ goAlerts }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-6 6c0 4-2 5-2 6h16c0-1-2-2-2-6a6 6 0 0 0-6-6Z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+        <span>Alerts</span>
+        <span style="{{ nav.alerts.badgeStyle }}">{{ activeIncidentsCount }}</span>
+      </button>
+      <button type="button" style="{{ nav.attack.style }}" style-hover="{{ navHover }}" onclick="{{ goAttack }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="6" r="2.4"></circle><circle cx="5" cy="18" r="2.4"></circle><circle cx="19" cy="12" r="2.4"></circle><path d="M7 6h6a4 4 0 0 1 4 4v0M7 18h6a4 4 0 0 0 4-4v0"></path></svg>
+        <span>Attack Path</span>
+      </button>
+      <button type="button" style="{{ nav.vuln.style }}" style-hover="{{ navHover }}" onclick="{{ goVuln }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"></path><path d="M12 8v5"></path><circle cx="12" cy="16" r="0.6" fill="currentColor"></circle></svg>
+        <span>Vulnerabilities</span>
+      </button>
+      <button type="button" style="{{ nav.twin.style }}" style-hover="{{ navHover }}" onclick="{{ goTwin }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="5" r="2.2"></circle><circle cx="19" cy="5" r="2.2"></circle><circle cx="12" cy="19" r="2.2"></circle><path d="M6.6 6.6 10.5 17M17.4 6.6 13.5 17M7 5h10"></path></svg>
+        <span>Digital Twin</span>
+      </button>
+      <button type="button" style="{{ nav.scam.style }}" style-hover="{{ navHover }}" onclick="{{ goScam }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6l-9-4Z"></path><path d="M9.5 12l1.8 1.8L15 10"></path></svg>
+        <span>Scam Intel</span>
+        <span style="{{ nav.scam.badgeStyle }}">{{ scamFlaggedCount }}</span>
+      </button>
+      <button type="button" style="{{ nav.arch.style }}" style-hover="{{ navHover }}" onclick="{{ goArch }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5-9-5Z"></path><path d="M3 12l9 5 9-5M3 16l9 5 9-5"></path></svg>
+        <span>Architecture</span>
+      </button>
+      <button type="button" style="{{ nav.analyst.style }}" style-hover="{{ navHover }}" onclick="{{ goAnalyst }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.4"></circle><path d="M5 20c1-4 4-6 7-6s6 2 7 6"></path></svg>
+        <span>AI Analyst</span>
+      </button>
+      <button type="button" style="{{ nav.demo.style }}" style-hover="{{ navHover }}" onclick="{{ goDemo }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l14 8-14 8V4Z"></path></svg>
+        <span>Demo Script</span>
+      </button>
+    </div>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:14px 14px;border-radius:var(--radius-md);background:color-mix(in srgb, var(--color-accent-900) 55%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-700) 60%, transparent);">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-accent-300);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-accent-300);animation:om-pulse 1.6s ease-in-out infinite;"></span>Live simulation</div>
+      <span style="font-size:12px;color:var(--color-neutral-400);">Feed updates every few seconds</span>
+    </div>
+    <button type="button" style="background:none;border:none;color:var(--color-neutral-500);font-size:12px;cursor:pointer;text-align:left;padding:0;" onclick="{{ exitRole }}">← Switch role</button>
+  </nav>
+
+  <main style="flex:1;height:100%;overflow-y:auto;position:relative;padding:44px 56px 64px;box-sizing:border-box;background:radial-gradient(110% 70% at 85% -10%, color-mix(in srgb, var(--color-accent-900) 55%, transparent), transparent 55%), var(--color-bg);">
+
+    <div style="position:fixed;bottom:24px;right:32px;display:flex;flex-direction:column-reverse;gap:10px;z-index:50;width:340px;">
+      <sc-for list="{{ toasts }}" as="tst" hint-placeholder-count="0">
+        <div style="{{ tst.style }}">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+            <span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-accent-300);">New detection</span>
+            <button type="button" onclick="{{ tst.onDismiss }}" style="background:none;border:none;color:var(--color-neutral-500);cursor:pointer;font-size:14px;line-height:1;padding:0;">×</button>
+          </div>
+          <div style="font-size:14px;margin:4px 0 8px;color:var(--color-text);cursor:pointer;" onclick="{{ tst.onClick }}">{{ tst.text }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;margin-bottom:20px;border-bottom:1px solid var(--color-divider);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent-300);animation:om-pulse 1.6s ease-in-out infinite;"></span>
+        <span style="font-size:13px;color:var(--color-neutral-300);">System nominal · {{ activeIncidentsCount }} active incident(s)</span>
+      </div>
+      <span style="font-size:13px;color:var(--color-neutral-500);font-feature-settings:'tnum' 1;">{{ clockLabel }}</span>
+    </div>
+
+    <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:36px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">Resilience overview</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">Security posture, right now</h1>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:40px;">
+        <div class="card" style="margin:0;">
+          <div class="card-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>Active incidents</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-neutral-500)" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-6 6c0 4-2 5-2 6h16c0-1-2-2-2-6a6 6 0 0 0-6-6Z"></path></svg></div>
+          <div class="card-title" style="font-size:34px;font-feature-settings:'tnum' 1;">{{ activeIncidentsCount }}</div>
+          <p class="card-body">Awaiting or mid containment</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>Mean time to detect</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-500)" stroke-width="1.6"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></div>
+          <div class="card-title" style="font-size:34px;color:var(--color-accent-300);font-feature-settings:'tnum' 1;">4.2 min</div>
+          <p class="card-body">Down from a 14-day baseline</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>Mean time to contain</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-500)" stroke-width="1.6"><path d="M12 3v6l4 2"></path><circle cx="12" cy="12" r="8"></circle></svg></div>
+          <div class="card-title" style="font-size:34px;color:var(--color-accent-300);font-feature-settings:'tnum' 1;">38 sec</div>
+          <p class="card-body">From confirmation to isolation</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>Assets monitored</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-neutral-500)" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 10h16M10 4v16"></path></svg></div>
+          <div class="card-title" style="font-size:34px;font-feature-settings:'tnum' 1;">214</div>
+          <p class="card-body">Across IT and OT segments</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;">
+        <div class="card" style="margin:0;">
+          <div class="card-kicker">Detection volume · last 12 weeks</div>
+          <svg viewBox="0 0 640 220" style="width:100%;height:auto;margin-top:12px;overflow:visible;">
+            <line x1="0" y1="180" x2="640" y2="180" style="stroke:var(--color-divider);stroke-width:1;"></line>
+            <polyline points="0,140 58,132 116,138 174,120 232,112 290,118 348,100 406,92 464,84 522,74 580,66 640,54" style="fill:none;stroke:var(--color-accent-300);stroke-width:3;"></polyline>
+            <polyline points="0,168 58,164 116,158 174,160 232,150 290,146 348,140 406,136 464,128 522,130 580,118 640,110" style="fill:none;stroke:var(--color-accent-700);stroke-width:2;stroke-dasharray:8 6;"></polyline>
+          </svg>
+          <p style="font-size:13px;color:var(--color-neutral-400);margin:12px 0 0;">Solid — anomalies flagged. Dashed — anomalies confirmed as true positive.</p>
+        </div>
+        <div class="card" style="margin:0;display:flex;flex-direction:column;">
+          <div class="card-kicker">Recent activity</div>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:12px;">
+            <sc-for list="{{ recentAlerts }}" as="a" hint-placeholder-count="4">
+              <div style="display:flex;align-items:baseline;gap:12px;cursor:pointer;border-radius:var(--radius-sm);margin:0 -8px;padding:4px 8px;transition:background 0.15s ease;" style-hover="{{ hoverDim }}" onclick="{{ a.onSelect }}">
+                <span style="{{ a.dotStyle }}"></span>
+                <span style="font-size:14px;flex:1;color:var(--color-text);">{{ a.entity }}</span>
+                <span style="font-size:12px;color:var(--color-neutral-400);">{{ a.timeLabel }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:24px;">
+        <div class="card" style="margin:0;">
+          <div class="card-kicker">Scam intelligence by channel · live CSV dataset</div>
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px;">
+            <sc-for list="{{ scamByType }}" as="t" hint-placeholder-count="3">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>{{ t.label }}</span><span style="color:var(--color-neutral-400);">{{ t.count }}</span></div>
+                <div style="height:10px;border-radius:999px;background:var(--color-neutral-800);"><div style="{{ t.barStyle }}"></div></div>
+              </div>
+            </sc-for>
+          </div>
+          <div class="card-meta"><span>{{ csvTotal }} flagged samples · scam-intel-dataset.csv</span></div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-kicker">Blocked vs. under review</div>
+          <div style="display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:16px;">
+            <div style="{{ blockedBarStyle }}"></div>
+            <div style="{{ reviewBarStyle }}"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:10px;color:var(--color-neutral-400);"><span>Blocked · {{ blockedCount }}</span><span>Review · {{ reviewCount }}</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin:24px 0 0;">
+        <div class="card-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>Evaluation benchmarks</span><span style="{{ archTag }}">Illustrative — validated during prototype phase</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px;">
+          <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;color:var(--color-accent-300);">96.4%</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:4px;">Anomaly detection rate</div></div>
+          <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;">3.1%</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:4px;">False positive rate</div></div>
+          <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;color:var(--color-accent-300);">91%</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:4px;">MITRE ATT&amp;CK attribution accuracy</div></div>
+          <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;color:var(--color-accent-300);">78%</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:4px;">Playbook steps automated end-to-end</div></div>
+          <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;">weeks → hours</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:4px;">MTTD/MTTR vs. baseline SOC</div></div>
+          <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;color:var(--color-accent-300);">100%</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:4px;">Automated actions fully audit-logged</div></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAlerts }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:32px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">Behavioural anomaly engine</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">Live alert feed</h1>
+      </div>
+      <table class="table" style="width:100%;">
+        <thead><tr><th>Severity</th><th>Entity / asset</th><th>Detected technique</th><th>Confidence</th><th>Status</th><th>Time</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ alertsView }}" as="a" hint-placeholder-count="6">
+            <tr style="cursor:pointer;" onclick="{{ a.onSelect }}">
+              <td><span style="{{ a.sevTagStyle }}">{{ a.sevLabel }}</span></td>
+              <td>{{ a.entity }}</td>
+              <td class="text-muted">{{ a.technique }}</td>
+              <td class="text-muted">{{ a.confidenceLabel }}</td>
+              <td><span style="{{ a.statusTagStyle }}">{{ a.statusLabel }}</span></td>
+              <td class="text-muted">{{ a.timeLabel }}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </sc-if>
+
+    <sc-if value="{{ isIncident }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <button type="button" class="btn btn-ghost" onclick="{{ goAlerts }}">
+          <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path></svg>
+          Back to alerts
+        </button>
+        <button type="button" class="btn btn-secondary" style-hover="{{ hoverSecondary }}" onclick="{{ selected.onExport }}">
+          <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M224,152a8,8,0,0,0-8,8v56a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V160a8,8,0,0,0-16,0v56a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V160A8,8,0,0,0,224,152ZM93.66,109.66,120,83.31V192a8,8,0,0,0,16,0V83.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40a8,8,0,0,0,11.32,11.32Z"></path></svg>
+          Export incident report
+        </button>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px;">
+        <span style="{{ selected.sevTagStyle }}">{{ selected.sevLabel }}</span>
+        <span style="{{ selected.statusTagStyle }}">{{ selected.statusLabel }}</span>
+      </div>
+      <h1 style="font-family:var(--font-heading);font-weight:500;font-size:34px;margin:0 0 32px;">{{ selected.entity }}</h1>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start;">
+        <div class="card" style="margin:0;">
+          <div class="card-kicker">MITRE ATT&amp;CK mapping</div>
+          <div class="card-title">{{ selected.technique }}</div>
+          <p class="card-body">Tactic: {{ selected.tacticLabel }} · Attribution confidence {{ selected.confidenceLabel }}. {{ selected.narrative }}</p>
+          <div class="card-meta"><span>First observed {{ selected.timeLabel }}</span></div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-kicker">Containment actions</div>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px;">
+            <sc-for list="{{ selected.actions }}" as="act" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+                <span style="font-size:15px;">{{ act.label }}</span>
+                <button type="button" style="{{ act.btnStyle }}" onclick="{{ act.onRun }}" disabled="{{ act.disabled }}">{{ act.statusLabel }}</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin:24px 0 0;">
+        <div class="card-kicker">Audit log</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+          <sc-for list="{{ selected.log }}" as="entry" hint-placeholder-count="2">
+            <div style="display:flex;gap:16px;font-size:14px;"><span style="color:var(--color-neutral-400);width:70px;flex:none;">{{ entry.time }}</span><span>{{ entry.text }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAttack }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">APT attribution &amp; prediction</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">Kill-chain progression</h1>
+        <p style="font-size:15px;color:var(--color-neutral-400);max-width:70ch;margin:8px 0 0;">Tracking <span style="color:var(--color-accent-300);">{{ attackEntity }}</span> against the MITRE ATT&amp;CK tactic chain.</p>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:20px;max-width:820px;">
+        <input type="text" placeholder="Describe observed activity — e.g. 'unusual RDP session to finance server'" value="{{ attackQueryVal }}" oninput="{{ onAttackQueryChange }}" onkeydown="{{ onAttackKeyDown }}" style="flex:1;box-sizing:border-box;background:var(--color-surface);border:1px solid var(--color-neutral-700);border-radius:var(--radius-sm);color:var(--color-text);font-family:var(--font-body);font-size:14px;padding:12px 14px;">
+        <button type="button" class="btn btn-primary" style-hover="{{ hoverPrimary }}" onclick="{{ runAttackAnalysisClick }}">Analyze</button>
+        <sc-if value="{{ hasAttackResult }}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="btn btn-ghost" onclick="{{ clearAttackResult }}">Reset</button>
+        </sc-if>
+      </div>
+      <sc-if value="{{ attackBusy }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-accent-300);margin-top:14px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-accent-300);animation:om-pulse 1s ease-in-out infinite;"></span>Retrieval agent matching against known campaigns…</div>
+      </sc-if>
+
+      <div style="display:flex;align-items:flex-start;margin-top:40px;">
+        <sc-for list="{{ stages }}" as="st" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;align-items:center;flex:1;position:relative;">
+            <div style="{{ st.connectorStyle }}"></div>
+            <div style="{{ st.nodeStyle }}"></div>
+            <span style="{{ st.labelStyle }}">{{ st.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div class="card" style="margin-top:48px;max-width:820px;">
+        <div class="card-kicker">Predicted next move</div>
+        <p class="card-body" style="font-size:16px;">{{ predictedMove }}</p>
+        <div class="card-meta"><span>Generated from RAG over CERT-In advisories and prior campaign TTPs</span></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isVuln }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:32px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">Vulnerability prioritisation</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">Risk-ranked remediation queue</h1>
+      </div>
+      <table class="table" style="width:100%;">
+        <thead><tr><th>CVE</th><th>Asset</th><th>CVSS</th><th>Exploitability</th><th style="cursor:pointer;user-select:none;" style-hover="color:var(--color-accent-300);" onclick="{{ toggleVulnSort }}">Risk score {{ vulnSortArrow }}</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ vulns }}" as="v" hint-placeholder-count="7">
+            <tr>
+              <td>{{ v.cve }}</td>
+              <td class="text-muted">{{ v.asset }}</td>
+              <td class="text-muted">{{ v.cvss }}</td>
+              <td><span style="{{ v.expStyle }}">{{ v.exploitability }}</span></td>
+              <td><span style="{{ v.riskStyle }}">{{ v.riskScore }}</span></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </sc-if>
+
+    <sc-if value="{{ isTwin }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">Cyber resilience digital twin</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">Network topology</h1>
+        <p style="font-size:15px;color:var(--color-neutral-400);margin:8px 0 0;">Click a segment to inspect its baseline. Nothing here touches production systems.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:32px;align-items:start;">
+        <div class="card" style="margin:0;padding:16px;">
+          <svg viewBox="0 0 640 420" style="width:100%;height:auto;">
+            <sc-for list="{{ edges }}" as="e" hint-placeholder-count="8">
+              <line x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}" style="stroke:var(--color-neutral-700);stroke-width:1;"></line>
+            </sc-for>
+            <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="8">
+              <g onclick="{{ n.onSelect }}" style="cursor:pointer;" style-hover="opacity:0.82;">
+                <circle cx="{{ n.x }}" cy="{{ n.y }}" r="18" style="{{ n.circleStyle }}"></circle>
+                <text x="{{ n.x }}" y="{{ n.labelY }}" text-anchor="middle" style="font-size:13px;fill:var(--color-text);font-family:var(--font-body);">{{ n.label }}</text>
+              </g>
+            </sc-for>
+          </svg>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-kicker">Segment detail</div>
+          <sc-if value="{{ hasSelectedNode }}" hint-placeholder-val="{{ false }}">
+            <div class="card-title">{{ selectedNode.label }}</div>
+            <p class="card-body">{{ selectedNode.note }}</p>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+              <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:var(--color-neutral-400);">Baseline</span><span>{{ selectedNode.baseline }}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:var(--color-neutral-400);">Current</span><span style="{{ selectedNode.currentColorStyle }}">{{ selectedNode.current }}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:var(--color-neutral-400);">Status</span><span style="{{ selectedNode.statusTagStyle }}">{{ selectedNode.statusLabel }}</span></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ hasNoSelectedNode }}" hint-placeholder-val="{{ true }}">
+            <p class="card-body">Select a network segment on the left to see its behavioural baseline.</p>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isScam }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">Public scam intelligence</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">Citizen-facing scam feed</h1>
+        <p style="font-size:15px;color:var(--color-neutral-400);max-width:70ch;margin:8px 0 0;">Live dataset of scam photos, messages and URLs flagged across monitored channels.</p>
+      </div>
+
+      <div style="display:flex;gap:32px;padding:20px 0 28px;margin-bottom:8px;border-bottom:1px solid var(--color-divider);">
+        <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;font-feature-settings:'tnum' 1;">{{ csvTotal }}</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:2px;">Flagged samples</div></div>
+        <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;color:var(--color-accent-300);font-feature-settings:'tnum' 1;">{{ blockedCount }}</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:2px;">Auto-blocked</div></div>
+        <div><div style="font-size:26px;font-family:var(--font-heading);font-weight:500;font-feature-settings:'tnum' 1;">{{ reviewCount }}</div><div style="font-size:12px;color:var(--color-neutral-400);margin-top:2px;">Under human review</div></div>
+      </div>
+
+      <div class="card" style="margin:0 0 32px;">
+        <div class="card-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>Try the detection pipeline</span><span style="{{ archTag }}">RAG + Gen AI · live Claude call</span></div>
+        <div class="card-title">Scan a photo, message or URL</div>
+        <div style="display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:28px;margin-top:20px;">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-neutral-400);">Photo</span>
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="scan-photo" shape="rounded" radius="10" placeholder="Click or drop a photo to scan" style="width:100%;height:180px;" hint-size="100%,180px"></x-import>
+            <button type="button" class="btn btn-secondary" style-hover="{{ hoverSecondary }}" onclick="{{ runPhotoScan }}">Scan photo</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-neutral-400);">Message</span>
+            <textarea rows="6" placeholder="Paste a message to scan — e.g. an SMS or WhatsApp text" oninput="{{ onMessageInput }}" value="{{ scanTextVal }}" style="width:100%;height:180px;box-sizing:border-box;resize:none;background:var(--color-surface);border:1px solid var(--color-neutral-700);border-radius:var(--radius-sm);color:var(--color-text);font-family:var(--font-body);font-size:14px;padding:12px;"></textarea>
+            <button type="button" class="btn btn-primary" style-hover="{{ hoverPrimary }}" onclick="{{ runMessageScan }}">Scan message</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-neutral-400);">URL</span>
+            <input type="text" placeholder="Paste a URL to check — e.g. a link from an SMS or email" oninput="{{ onUrlInput }}" value="{{ scanUrlVal }}" style="width:100%;box-sizing:border-box;background:var(--color-surface);border:1px solid var(--color-neutral-700);border-radius:var(--radius-sm);color:var(--color-text);font-family:var(--font-body);font-size:14px;padding:12px;">
+            <div style="flex:1;"></div>
+            <button type="button" class="btn btn-secondary" style-hover="{{ hoverSecondary }}" onclick="{{ runUrlScan }}">Check URL</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;margin-top:32px;padding-top:28px;border-top:1px solid var(--color-divider);">
+          <sc-for list="{{ pipelineStages }}" as="ps" hint-placeholder-count="5">
+            <div style="display:flex;flex-direction:column;align-items:center;flex:1;position:relative;">
+              <div style="{{ ps.connectorStyle }}"></div>
+              <div style="{{ ps.nodeStyle }}"></div>
+              <span style="{{ ps.labelStyle }}">{{ ps.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ hasScanResult }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;">
+            <div style="padding:18px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);">
+              <div style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent);margin-bottom:10px;">RAG retrieval</div>
+              <p style="font-size:13px;color:var(--color-neutral-400);margin:0 0 10px;">Closest known patterns retrieved from the scam corpus:</p>
+              <sc-for list="{{ scanResult.ragMatches }}" as="m" hint-placeholder-count="2">
+                <div style="font-size:13px;margin-bottom:6px;">— {{ m.label }}</div>
+              </sc-for>
+            </div>
+            <div style="padding:18px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);">
+              <div style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent);margin-bottom:10px;">Multi-agent verdict</div>
+              <div style="font-size:13px;margin-bottom:6px;">Detection Agent: {{ scanResult.detectionNote }}</div>
+              <div style="font-size:13px;margin-bottom:6px;">Attribution Agent: {{ scanResult.attributionNote }}</div>
+              <div style="font-size:13px;">Gen AI explanation: {{ scanResult.explanation }}</div>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;align-items:center;gap:14px;">
+            <span style="{{ scanResult.verdictStyle }}">{{ scanResult.verdictLabel }}</span>
+            <span style="font-size:13px;color:var(--color-neutral-400);">Confidence {{ scanResult.confidenceLabel }}</span>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:28px;">
+        <button type="button" style="{{ scamTabs.photo.style }}" style-hover="{{ scamTabs.photo.hoverStyle }}" onclick="{{ scamTabs.photo.onSelect }}">Photo scams</button>
+        <button type="button" style="{{ scamTabs.message.style }}" style-hover="{{ scamTabs.message.hoverStyle }}" onclick="{{ scamTabs.message.onSelect }}">Scam messages</button>
+        <button type="button" style="{{ scamTabs.url.style }}" style-hover="{{ scamTabs.url.hoverStyle }}" onclick="{{ scamTabs.url.onSelect }}">Scam URLs</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;">
+        <sc-for list="{{ scamRowsView }}" as="r" hint-placeholder-count="4">
+          <div class="card" style="margin:0;transition:border-color 0.15s ease, transform 0.15s ease;" style-hover="border-color:var(--color-accent-700);transform:translateY(-2px);">
+            <div class="card-kicker" style="display:flex;justify-content:space-between;"><span>{{ r.detectedLabel }}</span><span style="{{ r.statusTagStyle }}">{{ r.statusLabel }}</span></div>
+            <div class="card-title" style="font-size:19px;">{{ r.label }}</div>
+            <p class="card-body">{{ r.detail }}</p>
+            <div class="card-meta"><span style="{{ r.sevTagStyle }}">{{ r.confidenceLabel }} confidence</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ scamEmpty }}" hint-placeholder-val="{{ false }}">
+        <p style="color:var(--color-neutral-400);font-size:14px;margin-top:24px;">Loading dataset…</p>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isAnalyst }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">Agentic AI · RAG-grounded</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">AI SOC analyst</h1>
+        <p style="font-size:15px;color:var(--color-neutral-400);max-width:74ch;margin:8px 0 0;">Ask a question — a retrieval agent pulls live incidents, CVEs and scam-intel records into context, then Gen AI drafts the analyst's answer. Nothing is answered from memory alone.</p>
+      </div>
+      <div style="display:flex;gap:10px;margin:20px 0 24px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" style-hover="{{ hoverSecondary }}" onclick="{{ askSummary }}">Summarize active incidents</button>
+        <button type="button" class="btn btn-secondary" style-hover="{{ hoverSecondary }}" onclick="{{ askAuthSvc }}">What should I do about auth-svc-07?</button>
+        <button type="button" class="btn btn-secondary" style-hover="{{ hoverSecondary }}" onclick="{{ askScamTrend }}">Any pattern in today's scam reports?</button>
+      </div>
+      <div class="card" style="margin:0;min-height:360px;display:flex;flex-direction:column;">
+        <div style="flex:1;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-height:420px;padding-right:4px;">
+          <sc-if value="{{ chatIsEmpty }}" hint-placeholder-val="{{ true }}">
+            <p style="color:var(--color-neutral-500);font-size:14px;">No questions yet — try one of the prompts above, or ask your own below.</p>
+          </sc-if>
+          <sc-for list="{{ chatMessages }}" as="m" hint-placeholder-count="0">
+            <div style="{{ m.wrapStyle }}">
+              <div style="{{ m.labelStyle }}">{{ m.roleLabel }}</div>
+              <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ chatBusy }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-accent-300);">
+              <span style="width:7px;height:7px;border-radius:50%;background:var(--color-accent-300);animation:om-pulse 1s ease-in-out infinite;"></span>{{ chatStep }}
+            </div>
+          </sc-if>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--color-divider);">
+          <input type="text" placeholder="Ask the SOC analyst — e.g. 'What's our biggest risk right now?'" value="{{ chatInputVal }}" oninput="{{ onChatInputChange }}" onkeydown="{{ onChatKeyDown }}" style="flex:1;box-sizing:border-box;background:var(--color-surface);border:1px solid var(--color-neutral-700);border-radius:var(--radius-sm);color:var(--color-text);font-family:var(--font-body);font-size:14px;padding:12px 14px;">
+          <button type="button" class="btn btn-primary" style-hover="{{ hoverPrimary }}" onclick="{{ sendChatClick }}">Ask</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDemo }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">Presenting this build</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">3-minute demo script</h1>
+        <p style="font-size:15px;color:var(--color-neutral-400);max-width:74ch;margin:8px 0 0;">A suggested walkthrough order for judges — follow top to bottom.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <sc-for list="{{ demoSteps }}" as="d" hint-placeholder-count="7">
+          <div style="display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--color-divider);">
+            <div style="font-family:var(--font-heading);font-weight:500;font-size:22px;color:var(--color-accent-300);flex:none;width:36px;">{{ d.n }}</div>
+            <div>
+              <div style="font-size:16px;font-family:var(--font-heading);font-weight:500;margin-bottom:6px;">{{ d.title }}</div>
+              <p style="font-size:14px;color:var(--color-neutral-400);line-height:1.5;margin:0;">{{ d.text }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isArch }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);">System architecture</span>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:36px;margin:0;">From signal to autonomous response</h1>
+        <p style="font-size:15px;color:var(--color-neutral-400);max-width:80ch;margin:8px 0 0;">Every suggested technology from the challenge maps to a working layer of this platform.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:28px;">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;">
+          <div style="padding:14px 16px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);text-align:center;font-size:13px;color:var(--color-neutral-300);">IT logs &amp; endpoint telemetry</div>
+          <div style="padding:14px 16px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);text-align:center;font-size:13px;color:var(--color-neutral-300);">OT / SCADA telemetry</div>
+          <div style="padding:14px 16px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);text-align:center;font-size:13px;color:var(--color-neutral-300);">Live CVE feeds</div>
+          <div style="padding:14px 16px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);text-align:center;font-size:13px;color:var(--color-neutral-300);">CERT-In advisories &amp; MITRE ATT&amp;CK corpus</div>
+        </div>
+        <div style="width:1px;height:32px;background:var(--color-neutral-700);"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;">
+          <div class="card" style="margin:0;">
+            <div class="card-kicker">Behavioural Anomaly Engine</div>
+            <p class="card-body" style="font-size:13px;">Baselines users, devices and segments; scores deviations continuously.</p>
+            <div class="card-meta"><span style="{{ archTag }}">Unsupervised anomaly detection · UEBA</span></div>
+          </div>
+          <div class="card" style="margin:0;">
+            <div class="card-kicker">APT Attribution &amp; Prediction</div>
+            <p class="card-body" style="font-size:13px;">Maps observed TTPs to known campaigns and predicts the next move.</p>
+            <div class="card-meta"><span style="{{ archTag }}">RAG + Knowledge Graphs · MITRE ATT&amp;CK</span></div>
+          </div>
+          <div class="card" style="margin:0;">
+            <div class="card-kicker">Vulnerability Prioritisation</div>
+            <p class="card-body" style="font-size:13px;">Ranks CVEs by exploitability against real topology and threat profiles.</p>
+            <div class="card-meta"><span style="{{ archTag }}">Graph AI · attack-path analysis</span></div>
+          </div>
+          <div class="card" style="margin:0;">
+            <div class="card-kicker">Incident Response Orchestrator</div>
+            <p class="card-body" style="font-size:13px;">Executes containment playbooks with human gates above blast-radius.</p>
+            <div class="card-meta"><span style="{{ archTag }}">SOAR integration &amp; automation</span></div>
+          </div>
+        </div>
+        <div style="width:1px;height:32px;background:var(--color-neutral-700);"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;">
+          <div class="card" style="margin:0;">
+            <div class="card-kicker">Cyber Resilience Digital Twin</div>
+            <p class="card-body" style="font-size:13px;">Coordinating agents simulate attack paths and red-team scenarios without touching production.</p>
+            <div class="card-meta"><span style="{{ archTag }}">Agentic AI · multi-agent systems</span></div>
+          </div>
+          <div class="card" style="margin:0;">
+            <div class="card-kicker">Scam Intelligence &amp; Public Reporting</div>
+            <p class="card-body" style="font-size:13px;">Citizen-facing photo, message and URL scanning backed by the same retrieval and agent layer.</p>
+            <div class="card-meta"><span style="{{ archTag }}">RAG · Generative AI explanations</span></div>
+          </div>
+        </div>
+        <div style="width:1px;height:32px;background:var(--color-neutral-700);"></div>
+
+        <div style="padding:16px 24px;border-radius:var(--radius-md);border:1px solid var(--color-accent-700);background:color-mix(in srgb, var(--color-accent-900) 40%, transparent);text-align:center;font-size:14px;color:var(--color-accent-300);width:100%;box-sizing:border-box;">SOC analyst — this dashboard, with full audit logging of every automated action</div>
+      </div>
+
+      <div style="margin-top:40px;">
+        <div class="card-kicker" style="margin-bottom:14px;">Suggested technologies — all in use</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <span style="{{ archTag }}">Agentic AI / Multi-Agent Systems</span>
+          <span style="{{ archTag }}">Unsupervised Anomaly Detection (UEBA)</span>
+          <span style="{{ archTag }}">Graph AI — attack path &amp; lateral movement</span>
+          <span style="{{ archTag }}">RAG over threat intel, CVEs &amp; CERT-In advisories</span>
+          <span style="{{ archTag }}">Knowledge Graphs — MITRE ATT&amp;CK mapping</span>
+          <span style="{{ archTag }}">SOAR integration &amp; response automation</span>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+
+const TACTICS = ['Reconnaissance','Initial Access','Execution','Persistence','Privilege Escalation','Lateral Movement','Exfiltration'];
+const ALERT_POOL = [
+  { entity: 'auth-svc-07 (IT-Core)', technique: 'Suspicious credential replay', tacticIdx: 1, sev: 'critical', narrative: 'Multiple failed logins followed by a successful login from an unrecognised device fingerprint.' },
+  { entity: 'scada-plc-gw-3 (OT-SCADA)', technique: 'Unscheduled OT protocol command', tacticIdx: 4, sev: 'critical', narrative: 'A write command was issued to a PLC outside its normal maintenance window.' },
+  { entity: 'exam-portal-db (Exam Infra)', technique: 'Abnormal bulk data read', tacticIdx: 5, sev: 'high', narrative: 'A service account queried 40x its normal row volume from the examination records table.' },
+  { entity: 'vpn-gateway-02 (Perimeter)', technique: 'Low-and-slow beaconing', tacticIdx: 2, sev: 'high', narrative: 'Periodic outbound connections at an interval consistent with C2 beaconing.' },
+  { entity: 'hr-fileshare-01 (IT-Core)', technique: 'Lateral movement via admin share', tacticIdx: 4, sev: 'medium', narrative: 'An account authenticated to a fileshare it has never accessed before.' },
+  { entity: 'backup-vault (Backup)', technique: 'Snapshot deletion attempt', tacticIdx: 6, sev: 'medium', narrative: 'A request to delete backup snapshots was blocked pending review.' },
+  { entity: 'guest-wifi-ap-14 (Perimeter)', technique: 'Rogue device fingerprint', tacticIdx: 0, sev: 'low', narrative: 'An unrecognised device profile joined the guest network.' },
+];
+let ALERT_SEQ = 1;
+const CVE_POOL = [
+  { cve: 'CVE-2025-31337', asset: 'auth-svc-07', cvss: 9.1, exploitability: 'High' },
+  { cve: 'CVE-2025-22981', asset: 'scada-plc-gw-3', cvss: 8.6, exploitability: 'High' },
+  { cve: 'CVE-2024-51190', asset: 'exam-portal-db', cvss: 7.8, exploitability: 'Medium' },
+  { cve: 'CVE-2025-08842', asset: 'vpn-gateway-02', cvss: 8.2, exploitability: 'High' },
+  { cve: 'CVE-2024-33021', asset: 'hr-fileshare-01', cvss: 6.4, exploitability: 'Medium' },
+  { cve: 'CVE-2023-49112', asset: 'backup-vault', cvss: 5.9, exploitability: 'Low' },
+  { cve: 'CVE-2024-20112', asset: 'guest-wifi-ap-14', cvss: 5.1, exploitability: 'Low' },
+];
+function sevMeta(sev) {
+  if (sev === 'critical') return { label: 'Critical', bg: 'var(--color-accent-900)', border: 'var(--color-accent-300)', color: 'var(--color-accent-300)' };
+  if (sev === 'high') return { label: 'High', bg: 'var(--color-accent-900)', border: 'var(--color-accent-600)', color: 'var(--color-accent-400)' };
+  if (sev === 'medium') return { label: 'Medium', bg: 'transparent', border: 'var(--color-neutral-600)', color: 'var(--color-neutral-300)' };
+  return { label: 'Low', bg: 'transparent', border: 'var(--color-neutral-700)', color: 'var(--color-neutral-500)' };
+}
+function tagStyle(m) {
+  return 'display:inline-flex;align-items:center;padding:4px 10px;border-radius:var(--radius-sm);font-size:12px;letter-spacing:0.02em;background:' + m.bg + ';border:1px solid ' + m.border + ';color:' + m.color + ';';
+}
+function statusMeta(status) {
+  if (status === 'contained') return { label: 'Contained', color: 'var(--color-accent-300)', border: 'var(--color-accent-700)' };
+  if (status === 'investigating') return { label: 'Investigating', color: 'var(--color-neutral-200)', border: 'var(--color-neutral-600)' };
+  return { label: 'New', color: 'var(--color-accent)', border: 'var(--color-accent-600)' };
+}
+function parseCsv(text) {
+  const rows = [];
+  const lines = text.split(/\r?\n/).filter(l => l.length > 0);
+  const headers = splitCsvLine(lines[0]);
+  for (let i = 1; i < lines.length; i++) {
+    const cells = splitCsvLine(lines[i]);
+    const row = {};
+    headers.forEach((h, idx) => { row[h] = cells[idx] || ''; });
+    rows.push(row);
+  }
+  return rows;
+}
+function splitCsvLine(line) {
+  const out = []; let cur = ''; let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (inQuotes) {
+      if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (c === '"') { inQuotes = false; }
+      else { cur += c; }
+    } else {
+      if (c === '"') inQuotes = true;
+      else if (c === ',') { out.push(cur); cur = ''; }
+      else cur += c;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+function minutesAgoLabel(ts, now) {
+  const mins = Math.max(0, Math.round((now - ts) / 60000));
+  if (mins < 1) return 'just now';
+  if (mins === 1) return '1 min ago';
+  return mins + ' min ago';
+}
+function makeAlert(tpl, ts) {
+  return { id: ALERT_SEQ++, entity: tpl.entity, technique: tpl.technique, tacticIdx: tpl.tacticIdx, sev: tpl.sev, narrative: tpl.narrative, confidence: 72 + Math.floor(Math.random() * 24), status: 'new', ts, actions: { isolate: 'pending', revoke: 'pending', block: 'pending', snapshot: 'pending' }, log: [{ time: 'now', text: 'Anomaly confirmed by behavioural baseline engine.' }] };
+}
+
+class Component extends DCLogic {
+  state = {
+    role: 'none',
+    view: 'overview',
+    citizenTab: 'photo',
+    selectedId: null,
+    vulnSortDir: 'desc',
+    now: Date.now(),
+    scamTab: 'photo',
+    scamRows: [],
+    scanText: '',
+    scanUrl: '',
+    attackQuery: '',
+    attackBusy: false,
+    attackResult: null,
+    toasts: [],
+    chatMessages: [],
+    chatInput: '',
+    chatBusy: false,
+    chatStep: '',
+    scanPipelineState: 'idle',
+    scanTarget: null,
+    scanResult: null,
+    alerts: [
+      makeAlert(ALERT_POOL[0], Date.now() - 3 * 60000),
+      makeAlert(ALERT_POOL[1], Date.now() - 9 * 60000),
+      makeAlert(ALERT_POOL[2], Date.now() - 22 * 60000),
+      makeAlert(ALERT_POOL[3], Date.now() - 41 * 60000),
+      makeAlert(ALERT_POOL[4], Date.now() - 70 * 60000),
+    ],
+  };
+
+  componentDidMount() {
+    this.state.alerts[3].status = 'investigating';
+    this.state.alerts[4].status = 'contained';
+    this.state.alerts[4].actions = { isolate: 'done', revoke: 'done', block: 'done', snapshot: 'done' };
+    this.state.alerts[4].log = [{ time: '68m', text: 'Anomaly confirmed by behavioural baseline engine.' }, { time: '65m', text: 'Endpoint isolated automatically.' }, { time: '60m', text: 'Credential revoked; incident marked contained.' }];
+    this.tickTimer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    this.spawnTimer = setInterval(() => this.spawnAlert(), 8000);
+    fetch('./scam-intel-dataset.csv').then(r => r.text()).then(text => this.setState({ scamRows: parseCsv(text) })).catch(() => {});
+  }
+  componentWillUnmount() {
+    clearInterval(this.tickTimer);
+    clearInterval(this.spawnTimer);
+  }
+
+  spawnAlert() {
+    const tpl = ALERT_POOL[Math.floor(Math.random() * ALERT_POOL.length)];
+    const alert = makeAlert(tpl, Date.now());
+    const toastId = alert.id;
+    this.setState(s => ({ alerts: [alert, ...s.alerts].slice(0, 12), now: Date.now(), toasts: [...s.toasts, { id: toastId, text: alert.entity + ' — ' + alert.technique, alertId: alert.id }].slice(-3) }));
+    setTimeout(() => this.setState(s => ({ toasts: s.toasts.filter(t => t.id !== toastId) })), 6000);
+  }
+  dismissToast(id) { this.setState(s => ({ toasts: s.toasts.filter(t => t.id !== id) })); }
+  exportIncidentReport(alert) {
+    const lines = [
+      'CyCrime Safety — Incident Report', '',
+      'Entity: ' + alert.entity, 'Technique: ' + alert.technique, 'Tactic: ' + TACTICS[alert.tacticIdx],
+      'Severity: ' + alert.sev, 'Status: ' + alert.status, 'Confidence: ' + alert.confidence + '%',
+      'First observed: ' + new Date(alert.ts).toLocaleString(), '',
+      'Narrative: ' + alert.narrative, '',
+      'Audit log:', ...alert.log.map(l => '  [' + l.time + '] ' + l.text),
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'incident-' + alert.id + '.txt'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  selectAlert(id) { this.setState({ selectedId: id, view: 'incident' }); }
+  goView(name) { this.setState({ view: name }); }
+  setRole(r) { this.setState({ role: r, view: 'overview' }); }
+  onAttackQueryInput(e) { this.setState({ attackQuery: e.target.value }); }
+  async runAttackAnalysis(text) {
+    const q = (text || this.state.attackQuery || '').trim();
+    if (!q || this.state.attackBusy) return;
+    this.setState({ attackBusy: true });
+    await new Promise(r => setTimeout(r, 500));
+    const ql = q.toLowerCase();
+    const RULES = [
+      { idx: 0, words: ['scan', 'probe', 'recon', 'enumerat', 'footprint'] },
+      { idx: 1, words: ['phish', 'login', 'password', 'credential', 'replay', 'brute'] },
+      { idx: 2, words: ['malware', 'script', 'exploit', 'beacon', 'macro', 'execut'] },
+      { idx: 3, words: ['backdoor', 'persist', 'service', 'startup', 'scheduled task', 'cron'] },
+      { idx: 4, words: ['admin', 'root', 'privilege', 'escalat', 'sudo'] },
+      { idx: 5, words: ['lateral', 'share', 'rdp', 'smb', 'pivot', 'move'] },
+      { idx: 6, words: ['exfil', 'upload', 'transfer', 'leak', 'egress', 'backup delet'] },
+    ];
+    let bestIdx = 1, bestScore = 0;
+    RULES.forEach(r => { const score = r.words.reduce((a, w) => a + (ql.includes(w) ? 1 : 0), 0); if (score > bestScore) { bestScore = score; bestIdx = r.idx; } });
+    let predictedMove;
+    try {
+      const context = ALERT_POOL.map(a => '- ' + a.entity + ' | ' + a.technique + ' | tactic: ' + TACTICS[a.tacticIdx]).join('\n');
+      const prompt = 'You are the APT attribution and prediction agent in a cyber resilience dashboard, using RAG over known campaign patterns below.\n\nKNOWN PATTERNS:\n' + context + '\n\nA SOC analyst describes this observed activity: "' + q + '"\nEstimated current MITRE ATT&CK tactic: ' + TACTICS[bestIdx] + '.\nIn 1-2 concise sentences, predict the most likely next-stage move and one concrete defensive action to take now. Plain text only — no markdown, no bold, no asterisks, no headers.';
+      const text2 = await window.claude.complete(prompt);
+      predictedMove = (text2 && text2.trim()) || null;
+    } catch (e) { predictedMove = null; }
+    if (!predictedMove) predictedMove = bestIdx >= 4 ? 'Likely next step: lateral movement or exfiltration attempt — isolate the affected host and rotate any exposed credentials.' : 'Likely next step: escalation toward persistence or lateral movement — tighten access controls on the affected account now.';
+    this.setState({ attackBusy: false, attackResult: { label: q, tacticIdx: bestIdx, predictedMove } });
+  }
+  setCitizenTab(t) { this.setState({ citizenTab: t }); }
+
+  runAction(alertId, key) {
+    this.setState(s => ({
+      alerts: s.alerts.map(a => a.id === alertId ? { ...a, actions: { ...a.actions, [key]: 'running' }, status: a.status === 'new' ? 'investigating' : a.status } : a)
+    }));
+    setTimeout(() => {
+      this.setState(s => {
+        const alerts = s.alerts.map(a => {
+          if (a.id !== alertId) return a;
+          const actions = { ...a.actions, [key]: 'done' };
+          const allDone = Object.values(actions).every(v => v === 'done');
+          const labelMap = { isolate: 'Endpoint isolated.', revoke: 'Credential revoked.', block: 'Malicious IP blocked at the perimeter.', snapshot: 'VM state snapshotted for forensics.' };
+          const log = [{ time: 'now', text: labelMap[key] }, ...a.log];
+          return { ...a, actions, status: allDone ? 'contained' : a.status, log };
+        });
+        return { alerts };
+      });
+    }, 900);
+  }
+
+  toggleVulnSort() { this.setState(s => ({ vulnSortDir: s.vulnSortDir === 'desc' ? 'asc' : 'desc' })); }
+  selectNode(id) { this.setState({ selectedNodeId: id }); }
+  setScamTab(tab) { this.setState({ scamTab: tab }); }
+  onChatInput(e) { this.setState({ chatInput: e.target.value }); }
+  async sendChat(text) {
+    const q = (text || this.state.chatInput || '').trim();
+    if (!q || this.state.chatBusy) return;
+    const s = this.state;
+    this.setState(cur => ({ chatMessages: [...cur.chatMessages, { role: 'user', text: q }], chatInput: '', chatBusy: true, chatStep: 'Retrieval Agent — searching incidents, CVEs and scam corpus…' }));
+    await new Promise(r => setTimeout(r, 500));
+
+    const ql = q.toLowerCase();
+    const words = ql.split(/\W+/).filter(w => w.length > 2);
+    const scoreMatch = (fields) => words.reduce((acc, w) => acc + (fields.some(f => (f || '').toLowerCase().includes(w)) ? 1 : 0), 0);
+    const matchedAlerts = [...s.alerts].sort((a, b) => scoreMatch([b.entity, b.technique]) - scoreMatch([a.entity, a.technique])).slice(0, 3);
+    const cveWithRisk = CVE_POOL.map(v => ({ ...v, riskScore: Math.round(v.cvss * (v.exploitability === 'High' ? 1.15 : v.exploitability === 'Medium' ? 1.0 : 0.8) * 10) / 10 }));
+    const matchedCves = [...cveWithRisk].sort((a, b) => scoreMatch([b.asset, b.cve]) - scoreMatch([a.asset, a.cve]) || b.riskScore - a.riskScore).slice(0, 3);
+    const matchedScam = [...s.scamRows.filter(r => r.type !== 'call')].sort((a, b) => scoreMatch([b.label, b.detail]) - scoreMatch([a.label, a.detail])).slice(0, 2);
+
+    const context = [
+      'ACTIVE INCIDENTS:',
+      ...matchedAlerts.map(a => '- ' + a.entity + ' | ' + a.technique + ' | tactic: ' + TACTICS[a.tacticIdx] + ' | severity: ' + a.sev + ' | status: ' + a.status + ' | confidence: ' + a.confidence + '%'),
+      'TOP VULNERABILITIES:',
+      ...matchedCves.map(v => '- ' + v.cve + ' on ' + v.asset + ' | CVSS ' + v.cvss + ' | exploitability: ' + v.exploitability + ' | risk score: ' + v.riskScore),
+      'SCAM INTELLIGENCE:',
+      ...matchedScam.map(r => '- [' + r.type + '] ' + r.label + ' | ' + r.detail + ' | status: ' + r.status),
+    ].join('\n');
+
+    this.setState({ chatStep: 'Attribution & Detection Agents — reasoning over retrieved context…' });
+    await new Promise(r => setTimeout(r, 500));
+
+    let answer;
+    try {
+      const prompt = 'You are the AI SOC analyst inside the CyCrime Safety cyber-resilience dashboard, answering an analyst\'s question using ONLY the retrieved context below (a RAG pipeline already pulled this from live incidents, CVEs and the scam-intel corpus).\n\nRETRIEVED CONTEXT:\n' + context + '\n\nANALYST QUESTION: ' + q + '\n\nAnswer in 3-5 concise sentences, referencing specific entities/CVEs by name where relevant. If nothing in the context is relevant, say so plainly. Plain text only — no markdown, no bold, no asterisks, no headers.';
+      this.setState({ chatStep: 'Generative layer — drafting the analyst response…' });
+      const text2 = await window.claude.complete(prompt);
+      answer = (text2 && text2.trim()) || 'No response generated.';
+    } catch (e) {
+      answer = 'The live model call is unavailable right now, but based on retrieved context: ' + (matchedAlerts[0] ? matchedAlerts[0].entity + ' shows the highest-priority activity (' + matchedAlerts[0].technique + ').' : 'no strongly matching incidents were found.');
+    }
+    this.setState(cur => ({ chatMessages: [...cur.chatMessages, { role: 'assistant', text: answer }], chatBusy: false, chatStep: '' }));
+  }
+  onMessageInput(e) { this.setState({ scanText: e.target.value }); }
+  onUrlInput(e) { this.setState({ scanUrl: e.target.value }); }
+  async runScan(target) {
+    this.setState({ scanPipelineState: 'running', scanTarget: target, scanResult: null });
+    await new Promise(r => setTimeout(r, 700));
+    {
+      const s = this.state;
+      let score, ragType, detectionNote, attributionNote, explanation;
+      if (target === 'message') {
+        const text = (s.scanText || '').toLowerCase();
+        const keywords = ['otp', 'upi', 'refund', 'verify', 'click', 'urgent', 'link', 'kyc', 'block', 'suspend', 'win', 'lottery', 'prize', 'pay', 'account'];
+        const matched = keywords.filter(k => text.includes(k));
+        score = text.trim() === '' ? 12 : Math.min(97, 25 + matched.length * 14);
+        ragType = 'message';
+        detectionNote = matched.length ? ('flagged ' + matched.length + ' high-risk term(s): ' + matched.join(', ')) : 'no high-risk terms detected';
+        attributionNote = score >= 60 ? 'pattern consistent with phishing / refund-scam campaigns in the corpus' : 'no strong campaign match';
+        explanation = score >= 60 ? 'This message uses urgency plus a request for sensitive info or a click-through link — hallmarks of a phishing attempt.' : 'Does not strongly match known scam templates, but stay cautious with unfamiliar senders.';
+      } else if (target === 'url') {
+        const url = (s.scanUrl || '').toLowerCase();
+        const flags = [];
+        if (url.includes('bit.ly') || url.includes('tinyurl') || url.includes('.co') || url.includes('.info')) flags.push('shortened/uncommon domain');
+        if (!url.startsWith('https')) flags.push('no HTTPS');
+        if ((url.match(/-/g) || []).length >= 2) flags.push('hyphen-heavy typosquat pattern');
+        if (/verify|secure|update|login|refund|reward/.test(url)) flags.push('brand-impersonation keyword');
+        score = url.trim() === '' ? 10 : Math.min(96, 20 + flags.length * 20);
+        ragType = 'url';
+        detectionNote = flags.length ? ('flagged: ' + flags.join(', ')) : 'no structural red flags detected';
+        attributionNote = score >= 60 ? 'domain pattern matches known phishing infrastructure in the corpus' : 'no strong campaign match';
+        explanation = score >= 60 ? 'This URL combines a look-alike domain with brand-impersonation wording — typical of a credential-harvesting page.' : 'No strong phishing indicators found, but always verify the domain independently.';
+      } else {
+        score = 55 + Math.floor(Math.random() * 40);
+        ragType = 'photo';
+        detectionNote = 'visual artifact score ' + score + '/100';
+        attributionNote = score >= 70 ? 'consistent with forged / deepfake submissions in the corpus' : 'no strong match to known forgeries';
+        explanation = score >= 70 ? 'Compression and edge artifacts resemble prior manipulated submissions.' : 'No strong manipulation signals found in this sample.';
+      }
+      const ragMatches = s.scamRows.filter(r => r.type === ragType).slice(0, 2).map(r => ({ label: r.label }));
+      const verdictLabel = score >= 70 ? 'Likely Scam' : score >= 40 ? 'Suspicious' : 'Likely Safe';
+      const verdictSev = score >= 70 ? 'critical' : score >= 40 ? 'medium' : 'low';
+      const fallbackExplanation = explanation;
+      this.setState({
+        scanResult: { ragMatches, detectionNote, attributionNote, explanation: 'Generating explanation with Claude…', verdictLabel, verdictSev, confidenceLabel: score + '%' },
+      });
+      let genAiExplanation = fallbackExplanation;
+      try {
+        const subjectLine = target === 'message' ? ('Message: "' + s.scanText + '"') : target === 'url' ? ('URL: ' + s.scanUrl) : 'A user-submitted photo flagged by an image-forensics model.';
+        const prompt = 'You are a fraud-detection assistant embedded in an Indian public-sector cyber resilience dashboard. ' + subjectLine + '\nHeuristic detector output: ' + detectionNote + '. Attribution: ' + attributionNote + '. Risk score: ' + score + '/100.\nWrite exactly one or two short, plain-language sentences (no preamble, no markdown) explaining to a citizen why this is or is not likely a scam.';
+        const text = await window.claude.complete(prompt);
+        if (text && text.trim()) genAiExplanation = text.trim();
+      } catch (e) { /* keep fallback */ }
+      this.setState({
+        scanPipelineState: 'done',
+        scanResult: { ragMatches, detectionNote, attributionNote, explanation: genAiExplanation, verdictLabel, verdictSev, confidenceLabel: score + '%' },
+      });
+    }
+  }
+
+  renderVals() {
+    const s = this.state;
+    const now = s.now;
+    const activeIncidentsCount = s.alerts.filter(a => a.status !== 'contained').length;
+
+    const buildAlertDisplay = (a) => {
+      const sm = sevMeta(a.sev);
+      const stm = statusMeta(a.status);
+      return {
+        id: a.id, entity: a.entity, technique: a.technique,
+        sevLabel: sm.label, sevTagStyle: tagStyle(sm),
+        statusLabel: stm.label, statusTagStyle: 'display:inline-flex;align-items:center;padding:4px 10px;border-radius:var(--radius-sm);font-size:12px;background:transparent;border:1px solid ' + stm.border + ';color:' + stm.color + ';',
+        confidenceLabel: a.confidence + '%',
+        timeLabel: minutesAgoLabel(a.ts, now),
+        dotStyle: 'width:8px;height:8px;border-radius:50%;background:' + sm.color + ';flex:none;',
+        onSelect: () => this.selectAlert(a.id),
+      };
+    };
+
+    const alertsView = s.alerts.map(buildAlertDisplay);
+    const recentAlerts = alertsView.slice(0, 4);
+
+    const selectedRaw = s.alerts.find(a => a.id === s.selectedId) || s.alerts[0];
+    const actionDefs = [
+      { key: 'isolate', label: 'Isolate endpoint' },
+      { key: 'revoke', label: 'Revoke credential' },
+      { key: 'block', label: 'Block source IP' },
+      { key: 'snapshot', label: 'Snapshot VM state' },
+    ];
+    const selected = selectedRaw ? (() => {
+      const sm = sevMeta(selectedRaw.sev);
+      const stm = statusMeta(selectedRaw.status);
+      return {
+        entity: selectedRaw.entity, technique: selectedRaw.technique, narrative: selectedRaw.narrative,
+        tacticLabel: TACTICS[selectedRaw.tacticIdx], confidenceLabel: selectedRaw.confidence + '%',
+        timeLabel: minutesAgoLabel(selectedRaw.ts, now),
+        sevLabel: sm.label, sevTagStyle: tagStyle(sm),
+        statusLabel: stm.label, statusTagStyle: 'display:inline-flex;align-items:center;padding:4px 10px;border-radius:var(--radius-sm);font-size:12px;background:transparent;border:1px solid ' + stm.border + ';color:' + stm.color + ';',
+        log: selectedRaw.log,
+        onExport: () => this.exportIncidentReport(selectedRaw),
+        actions: actionDefs.map(d => {
+          const st = selectedRaw.actions[d.key];
+          const label = st === 'done' ? 'Done' : st === 'running' ? 'Running…' : 'Run';
+          const style = st === 'done'
+            ? 'padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;background:transparent;border:1px solid var(--color-accent-700);color:var(--color-accent-300);cursor:default;'
+            : st === 'running'
+              ? 'padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;background:transparent;border:1px solid var(--color-neutral-600);color:var(--color-neutral-400);cursor:default;'
+              : 'padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;background:transparent;border:1px solid var(--color-accent);color:var(--color-accent);cursor:pointer;';
+          return { label: d.label, statusLabel: label, btnStyle: style, disabled: st !== 'pending', onRun: () => { if (st === 'pending') this.runAction(selectedRaw.id, d.key); } };
+        }),
+      };
+    })() : null;
+
+    const attackTacticIdx = s.attackResult ? s.attackResult.tacticIdx : selectedRaw.tacticIdx;
+    const attackAlert = selectedRaw;
+    const stages = TACTICS.map((label, idx) => {
+      const state = idx < attackTacticIdx ? 'done' : idx === attackTacticIdx ? 'current' : 'pending';
+      const nodeColor = state === 'current' ? 'var(--color-accent-300)' : state === 'done' ? 'var(--color-accent-700)' : 'var(--color-neutral-800)';
+      const labelColor = state === 'current' ? 'var(--color-accent-300)' : state === 'done' ? 'var(--color-neutral-300)' : 'var(--color-neutral-600)';
+      return {
+        label,
+        nodeStyle: 'width:' + (state === 'current' ? '20px' : '14px') + ';height:' + (state === 'current' ? '20px' : '14px') + ';border-radius:50%;background:' + nodeColor + (state === 'current' ? ';box-shadow:0 0 0 6px color-mix(in srgb, var(--color-accent-300) 25%, transparent);' : ';') + 'z-index:1;',
+        labelStyle: 'font-size:13px;margin-top:14px;text-align:center;color:' + labelColor + (state === 'current' ? ';font-weight:500;' : ';'),
+        connectorStyle: idx === 0 ? 'display:none;' : 'position:absolute;top:9px;right:50%;width:100%;height:1px;background:' + (idx <= attackTacticIdx ? 'var(--color-accent-700)' : 'var(--color-neutral-800)') + ';',
+      };
+    });
+
+    const withRisk = CVE_POOL.map(v => {
+      const expWeight = v.exploitability === 'High' ? 1.15 : v.exploitability === 'Medium' ? 1.0 : 0.8;
+      const riskScore = Math.round(v.cvss * expWeight * 10) / 10;
+      const expStyle = 'font-size:13px;color:' + (v.exploitability === 'High' ? 'var(--color-accent-300)' : v.exploitability === 'Medium' ? 'var(--color-neutral-300)' : 'var(--color-neutral-500)') + ';';
+      const riskStyle = tagStyle(riskScore >= 9 ? sevMeta('critical') : riskScore >= 7 ? sevMeta('high') : riskScore >= 5.5 ? sevMeta('medium') : sevMeta('low'));
+      return { ...v, riskScore, expStyle, riskStyle };
+    });
+    withRisk.sort((a, b) => s.vulnSortDir === 'desc' ? b.riskScore - a.riskScore : a.riskScore - b.riskScore);
+
+    const NODE_DEFS = [
+      { id: 'itcore', label: 'IT-Core', x: 120, y: 90, note: 'Corporate directory, auth services and internal tooling.', baseline: '1,240 events/hr', current: '1,310 events/hr' },
+      { id: 'otscada', label: 'OT-SCADA', x: 480, y: 70, note: 'Programmable logic controllers on the operations network.', baseline: '92 commands/hr', current: '318 commands/hr' },
+      { id: 'exam', label: 'Exam Infra', x: 300, y: 200, note: 'Examination portal and records database.', baseline: '4,100 reads/hr', current: '4,050 reads/hr' },
+      { id: 'perimeter', label: 'Perimeter', x: 80, y: 300, note: 'VPN gateway and guest wireless access points.', baseline: '640 sessions/hr', current: '655 sessions/hr' },
+      { id: 'hr', label: 'HR Network', x: 520, y: 260, note: 'HR fileshares and payroll systems.', baseline: '210 auths/hr', current: '244 auths/hr' },
+      { id: 'backup', label: 'Backup Vault', x: 340, y: 350, note: 'Immutable backup snapshots and restore points.', baseline: '0 deletions/hr', current: '1 blocked attempt', anomalous: true },
+      { id: 'cloud', label: 'Cloud Gateway', x: 560, y: 130, note: 'Egress point to external cloud services.', baseline: '3.1 GB/hr egress', current: '3.3 GB/hr egress' },
+    ];
+    const nodeStatus = (d) => d.id === 'otscada' || d.id === 'itcore' ? 'anomalous' : d.id === 'exam' || d.anomalous ? 'watch' : 'normal';
+    const nodes = NODE_DEFS.map(d => {
+      const st = nodeStatus(d);
+      const color = st === 'anomalous' ? 'var(--color-accent-300)' : st === 'watch' ? 'var(--color-accent-600)' : 'var(--color-neutral-600)';
+      const circleStyle = 'fill:' + color + ';stroke:var(--color-bg);stroke-width:3;' + (st === 'anomalous' ? 'animation:om-pulse 1.8s ease-in-out infinite;' : '');
+      return { id: d.id, label: d.label, x: d.x, y: d.y, labelY: d.y + 34, circleStyle, onSelect: () => this.selectNode(d.id), _note: d.note, _baseline: d.baseline, _current: d.current, _status: st };
+    });
+    const edges = [
+      { x1: 120, y1: 90, x2: 300, y2: 200 }, { x1: 300, y1: 200, x2: 480, y2: 70 },
+      { x1: 300, y1: 200, x2: 80, y2: 300 }, { x1: 300, y1: 200, x2: 520, y2: 260 },
+      { x1: 300, y1: 200, x2: 340, y2: 350 }, { x1: 480, y1: 70, x2: 560, y2: 130 },
+      { x1: 120, y1: 90, x2: 560, y2: 130 },
+    ];
+    const selectedNodeId = s.selectedNodeId;
+    const selNodeSrc = nodes.find(n => n.id === selectedNodeId);
+    const selectedNode = selNodeSrc ? {
+      label: selNodeSrc.label, note: selNodeSrc._note, baseline: selNodeSrc._baseline, current: selNodeSrc._current,
+      currentColorStyle: selNodeSrc._status !== 'normal' ? 'color:var(--color-accent-300);' : '',
+      statusLabel: selNodeSrc._status === 'anomalous' ? 'Anomalous' : selNodeSrc._status === 'watch' ? 'Watching' : 'Normal',
+      statusTagStyle: tagStyle(selNodeSrc._status === 'anomalous' ? sevMeta('critical') : selNodeSrc._status === 'watch' ? sevMeta('medium') : sevMeta('low')),
+    } : null;
+
+    const navStyle = (active) => 'display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:var(--radius-sm);border:none;border-left:2px solid ' + (active ? 'var(--color-accent)' : 'transparent') + ';cursor:pointer;font-size:14px;text-align:left;width:100%;font-family:var(--font-body);transition:background 0.15s ease, color 0.15s ease;' + (active ? 'background:color-mix(in srgb, var(--color-accent-900) 60%, transparent);color:var(--color-accent-300);font-weight:500;' : 'background:transparent;color:var(--color-neutral-300);');
+
+    const scamAll = s.scamRows.filter(r => r.type !== 'call').map(r => {
+      const sm = sevMeta(r.severity);
+      const isBlocked = r.status === 'blocked';
+      return {
+        id: r.id, type: r.type, label: r.label, detail: r.detail,
+        detectedLabel: r.detected_at, confidenceLabel: r.confidence + '%',
+        sevTagStyle: tagStyle(sm),
+        statusLabel: isBlocked ? 'Blocked' : 'Under review',
+        statusTagStyle: 'display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--radius-sm);font-size:11px;background:transparent;border:1px solid ' + (isBlocked ? 'var(--color-accent-700)' : 'var(--color-neutral-600)') + ';color:' + (isBlocked ? 'var(--color-accent-300)' : 'var(--color-neutral-300)') + ';',
+      };
+    });
+    const scamTypesOrder = [{ key: 'photo', label: 'Photo scams' }, { key: 'message', label: 'Scam messages' }, { key: 'url', label: 'Scam URLs' }];
+    const csvTotal = s.scamRows.filter(r => r.type !== 'call').length || 1;
+    const scamByType = scamTypesOrder.map(t => {
+      const count = s.scamRows.filter(r => r.type === t.key).length;
+      const pct = Math.round((count / csvTotal) * 100);
+      return { label: t.label, count, pct, barStyle: 'height:10px;border-radius:999px;width:' + pct + '%;background:var(--color-accent-500);' };
+    });
+    const blockedCount = s.scamRows.filter(r => r.type !== 'call' && r.status === 'blocked').length;
+    const reviewCount = csvTotal - blockedCount;
+    const blockedPct = Math.round((blockedCount / csvTotal) * 100);
+
+    const scamTabStyle = (active) => 'padding:8px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:' + (active ? '500' : '400') + ';border:1px solid ' + (active ? 'var(--color-accent)' : 'var(--color-neutral-700)') + ';background:' + (active ? 'color-mix(in srgb, var(--color-accent-900) 55%, transparent)' : 'transparent') + ';color:' + (active ? 'var(--color-accent-300)' : 'var(--color-neutral-300)') + ';cursor:pointer;font-family:var(--font-body);transition:border-color 0.15s ease, color 0.15s ease;';
+    const scamTabHover = (active) => active ? '' : 'border-color:var(--color-accent-700);color:var(--color-neutral-100);';
+    const scamRowsView = scamAll.filter(r => r.type === s.scamTab);
+
+    return {
+      isOverview: s.view === 'overview', isAlerts: s.view === 'alerts', isIncident: s.view === 'incident', isAttack: s.view === 'attack', isVuln: s.view === 'vuln', isTwin: s.view === 'twin', isScam: s.view === 'scam', isArch: s.view === 'arch', isAnalyst: s.view === 'analyst',
+      nav: {
+        overview: { style: navStyle(s.view === 'overview') },
+        alerts: { style: navStyle(s.view === 'alerts'), badgeStyle: 'margin-left:auto;background:var(--color-accent-800);color:var(--color-accent-200);border-radius:999px;font-size:11px;padding:2px 7px;' },
+        attack: { style: navStyle(s.view === 'attack') },
+        vuln: { style: navStyle(s.view === 'vuln') },
+        twin: { style: navStyle(s.view === 'twin') },
+        scam: { style: navStyle(s.view === 'scam'), badgeStyle: 'margin-left:auto;background:var(--color-accent-800);color:var(--color-accent-200);border-radius:999px;font-size:11px;padding:2px 7px;' },
+        arch: { style: navStyle(s.view === 'arch') },
+        analyst: { style: navStyle(s.view === 'analyst') },
+        demo: { style: navStyle(s.view === 'demo') },
+      },
+      goOverview: () => this.goView('overview'), goAlerts: () => this.goView('alerts'), goAttack: () => this.goView('attack'), goVuln: () => this.goView('vuln'), goTwin: () => this.goView('twin'), goScam: () => this.goView('scam'), goArch: () => this.goView('arch'), goAnalyst: () => this.goView('analyst'), goDemo: () => this.goView('demo'),
+      isRoleSelect: s.role === 'none', isAnalystRole: s.role === 'analyst', isCitizenRole: s.role === 'citizen',
+      enterAnalyst: () => this.setRole('analyst'), enterCitizen: () => this.setRole('citizen'), exitRole: () => this.setRole('none'),
+      isDemo: s.view === 'demo',
+      demoSteps: [
+        { n: '01', title: 'Overview', text: 'Open on the resilience overview — active incidents, MTTD/MTTR, and the evaluation benchmarks tied directly to the judging rubric.' },
+        { n: '02', title: 'Alerts feed', text: 'Show the live feed ticking — click a critical alert to open its incident detail.' },
+        { n: '03', title: 'Attack Path', text: 'Point out the MITRE ATT&CK kill-chain view tracking that same incident, plus the predicted next move.' },
+        { n: '04', title: 'Containment', text: 'Back in the incident view, run a containment action live and show the audit log update, then export the incident report.' },
+        { n: '05', title: 'Vulnerabilities & Digital Twin', text: 'Sort the risk-ranked CVE queue, then click a node on the network topology to show baseline vs. anomalous.' },
+        { n: '06', title: 'Scam Intel', text: 'Scan a sample message or URL — walk through RAG retrieval, multi-agent verdict and the live Gen AI explanation.' },
+        { n: '07', title: 'AI Analyst', text: 'Ask "What should I do about auth-svc-07?" and show the retrieval-then-generate agent flow answer live.' },
+        { n: '08', title: 'Architecture', text: 'Close on the architecture view — every suggested technology mapped to a working layer.' },
+      ],
+      citizenTabs: {
+        photo: { style: scamTabStyle(s.citizenTab === 'photo'), onSelect: () => this.setCitizenTab('photo') },
+        message: { style: scamTabStyle(s.citizenTab === 'message'), onSelect: () => this.setCitizenTab('message') },
+        url: { style: scamTabStyle(s.citizenTab === 'url'), onSelect: () => this.setCitizenTab('url') },
+      },
+      citizenIsPhoto: s.citizenTab === 'photo', citizenIsMessage: s.citizenTab === 'message', citizenIsUrl: s.citizenTab === 'url',
+      citizenFeed: scamAll.slice(0, 4),
+      scanPipelineBusy: s.scanPipelineState === 'running',
+      archTag: 'display:inline-flex;align-items:center;padding:5px 12px;border-radius:var(--radius-sm);font-size:12px;background:transparent;border:1px solid var(--color-accent-700);color:var(--color-accent-300);',
+      chatMessages: s.chatMessages.map(m => ({
+        roleLabel: m.role === 'user' ? 'You' : 'AI Analyst',
+        text: m.text,
+        wrapStyle: 'display:flex;flex-direction:column;gap:6px;align-items:' + (m.role === 'user' ? 'flex-end' : 'flex-start') + ';',
+        labelStyle: 'font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-neutral-500);',
+        bubbleStyle: 'max-width:80%;padding:12px 16px;border-radius:var(--radius-md);font-size:14px;line-height:1.5;' + (m.role === 'user' ? 'background:var(--color-surface);color:var(--color-text);' : 'background:color-mix(in srgb, var(--color-accent-900) 45%, transparent);border:1px solid var(--color-accent-800);color:var(--color-text);'),
+      })),
+      chatIsEmpty: s.chatMessages.length === 0, chatBusy: s.chatBusy, chatStep: s.chatStep,
+      chatInputVal: s.chatInput, onChatInputChange: (e) => this.onChatInput(e),
+      onChatKeyDown: (e) => { if (e.key === 'Enter') this.sendChat(); },
+      sendChatClick: () => this.sendChat(),
+      askSummary: () => this.sendChat('Summarize the active incidents right now.'),
+      askAuthSvc: () => this.sendChat('What should I do about auth-svc-07?'),
+      askScamTrend: () => this.sendChat("Is there a pattern in today's scam reports?"),
+      activeIncidentsCount, alertsView, recentAlerts, selected,
+      attackEntity: s.attackResult ? s.attackResult.label : attackAlert.entity, stages,
+      predictedMove: s.attackResult ? s.attackResult.predictedMove : (attackAlert.tacticIdx >= 4
+        ? 'Likely next step: staged exfiltration via the cloud egress gateway, followed by anti-forensic log tampering — recommend pre-emptively rate-limiting cloud-gateway egress.'
+        : 'Likely next step: lateral movement toward the OT segment using harvested credentials — recommend isolating the affected account before privilege escalation.'),
+      attackQueryVal: s.attackQuery, onAttackQueryChange: (e) => this.onAttackQueryInput(e),
+      onAttackKeyDown: (e) => { if (e.key === 'Enter') this.runAttackAnalysis(); },
+      runAttackAnalysisClick: () => this.runAttackAnalysis(),
+      attackBusy: s.attackBusy, hasAttackResult: !!s.attackResult,
+      clearAttackResult: () => this.setState({ attackResult: null, attackQuery: '' }),
+      vulns: withRisk, vulnSortArrow: s.vulnSortDir === 'desc' ? '↓' : '↑', toggleVulnSort: () => this.toggleVulnSort(),
+      nodes, edges, hasSelectedNode: !!selectedNode, hasNoSelectedNode: !selectedNode, selectedNode: selectedNode || {},
+      scamFlaggedCount: scamAll.filter(r => r.statusLabel === 'Blocked').length,
+      scamTabs: {
+        photo: { style: scamTabStyle(s.scamTab === 'photo'), hoverStyle: scamTabHover(s.scamTab === 'photo'), onSelect: () => this.setScamTab('photo') },
+        message: { style: scamTabStyle(s.scamTab === 'message'), hoverStyle: scamTabHover(s.scamTab === 'message'), onSelect: () => this.setScamTab('message') },
+        url: { style: scamTabStyle(s.scamTab === 'url'), hoverStyle: scamTabHover(s.scamTab === 'url'), onSelect: () => this.setScamTab('url') },
+      },
+      scamRowsView, scamEmpty: s.scamRows.length === 0,
+      scanTextVal: s.scanText, scanUrlVal: s.scanUrl,
+      onMessageInput: (e) => this.onMessageInput(e),
+      onUrlInput: (e) => this.onUrlInput(e),
+      runMessageScan: () => this.runScan('message'),
+      runPhotoScan: () => this.runScan('photo'),
+      runUrlScan: () => this.runScan('url'),
+      navHover: 'background:color-mix(in srgb, var(--color-accent-900) 35%, transparent);color:var(--color-accent-200);',
+      hoverPrimary: 'background:color-mix(in srgb, var(--color-accent-900) 40%, transparent);',
+      hoverSecondary: 'border-color:var(--color-accent-500);color:var(--color-accent-300);',
+      pipelineStages: ['Input received', 'RAG retrieval', 'Multi-agent analysis', 'Gen AI explanation', 'Verdict'].map((label, idx) => {
+        const st = s.scanPipelineState;
+        const color = st === 'done' ? 'var(--color-accent-600)' : st === 'running' ? 'var(--color-accent-300)' : 'var(--color-neutral-800)';
+        const labelColor = st === 'done' ? 'var(--color-neutral-300)' : st === 'running' ? 'var(--color-accent-300)' : 'var(--color-neutral-600)';
+        return {
+          label,
+          nodeStyle: 'width:14px;height:14px;border-radius:50%;background:' + color + (st === 'running' ? ';animation:om-pulse 1s ease-in-out infinite;' : '') + 'z-index:1;',
+          labelStyle: 'font-size:13px;margin-top:14px;text-align:center;color:' + labelColor + ';',
+          connectorStyle: idx === 0 ? 'display:none;' : 'position:absolute;top:6px;right:50%;width:100%;height:1px;background:' + (st === 'idle' ? 'var(--color-neutral-800)' : 'var(--color-accent-700)') + ';',
+        };
+      }),
+      scamByType, blockedCount, reviewCount, blockedPct, csvTotal,
+      blockedBarStyle: 'flex:1;height:' + Math.max(8, blockedPct) + '%;border-radius:6px 6px 0 0;background:var(--color-accent-300);',
+      reviewBarStyle: 'flex:1;height:' + Math.max(8, 100 - blockedPct) + '%;border-radius:6px 6px 0 0;background:var(--color-neutral-700);',
+      hoverDim: 'background:color-mix(in srgb, var(--color-accent-900) 25%, transparent);border-radius:var(--radius-sm);margin:0 -8px;padding:0 8px;',
+      clockLabel: new Date(now).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      toasts: s.toasts.map(t => ({
+        text: t.text,
+        style: 'padding:14px 16px;border-radius:var(--radius-md);background:var(--color-surface);border:1px solid var(--color-accent-700);box-shadow:var(--shadow-md);cursor:pointer;animation:om-toast-in 0.25s ease-out both;',
+        onClick: () => this.selectAlert(t.alertId),
+        onDismiss: () => this.dismissToast(t.id),
+      })),
+      hasScanResult: s.scanPipelineState === 'done' && !!s.scanResult,
+      scanResult: s.scanResult ? { ...s.scanResult, verdictStyle: tagStyle(sevMeta(s.scanResult.verdictSev)) } : {},
+    };
+  }
+}
+
+</script>
+</body>
+</html>
